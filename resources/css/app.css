@@ -112,6 +112,17 @@
         }
     }
 
+    /* A photo leans toward the pointer: the same 1.02 it lifts to when grabbed, so a grab doesn't jump. */
+    figure[data-drag] {
+        transition: scale 300ms cubic-bezier(0.23, 1, 0.32, 1);
+
+        @media (hover: hover) and (prefers-reduced-motion: no-preference) {
+            &:hover {
+                scale: 1.02;
+            }
+        }
+    }
+
     /* Hidden until the script types it, so the full text never flashes first. */
     .js [data-type] {
         visibility: hidden;
