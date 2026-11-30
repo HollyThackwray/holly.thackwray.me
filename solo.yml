@@ -1,0 +1,17 @@
+name: website
+icon: null
+processes:
+  Assets (Vite):
+    command: npm run dev
+    working_dir: null
+    auto_start: true
+    auto_restart: false
+    restart_when_changed: []
+    env: {}
+  Logs (Pail):
+    command: php artisan pail
+    working_dir: null
+    auto_start: true
+    auto_restart: false
+    restart_when_changed: []
+    env: {}

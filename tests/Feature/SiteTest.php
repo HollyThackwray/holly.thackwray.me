@@ -1,0 +1,93 @@
+<?php
+
+use App\Services\ContentParser;
+
+beforeEach(function () {
+    $this->app->instance(ContentParser::class, new ContentParser(
+        base_path('tests/fixtures/thoughts'),
+        base_path('tests/fixtures/drafts'),
+    ));
+});
+
+test('the home page lists published thoughts and leaves scheduled ones out', function () {
+    $this->get('/')
+        ->assertOk()
+        ->assertSee('How a case gets found')
+        ->assertDontSee('Not yet');
+});
+
+test('the about and thoughts pages render', function (string $path) {
+    $this->get($path)->assertOk()->assertSee('Holly Thackwray');
+})->with(['/about', '/thoughts']);
+
+test('a published thought renders with its search title and article meta', function () {
+    $this->get('/thought/how-a-case-gets-found')
+        ->assertOk()
+        ->assertSee('<strong>early</strong>', false)
+        ->assertSee('<title data-markdown-skip>How a class action gets found before anyone files | Holly Thackwray</title>', false)
+        ->assertSee('<meta property="og:type" content="article" />', false)
+        ->assertSee('"@type":"BlogPosting"', false);
+});
+
+test('a scheduled thought is not found outside local', function () {
+    $this->get('/thought/not-yet')->assertNotFound();
+});
+
+test('drafts are not served outside local', function () {
+    $this->get('/drafts')->assertNotFound();
+    $this->get('/draft/a-draft')->assertNotFound();
+});
+
+test('a thought answers with its file as written', function () {
+    $this->get('/thought/how-a-case-gets-found.md')
+        ->assertOk()
+        ->assertHeader('Content-Type', 'text/markdown; charset=UTF-8')
+        ->assertContent("# How a case gets found\n\nThe hard part happens **early**. Read [the standard](https://vcrs.org).\n");
+});
+
+test('a head request leaves the markdown intact for the next reader', function () {
+    $this->call('HEAD', '/about.md')->assertOk();
+
+    expect($this->get('/about.md')->getContent())->toContain('Righted');
+});
+
+test('the home page answers in markdown without the site chrome', function () {
+    $markdown = $this->get('/index.md')
+        ->assertOk()
+        ->assertHeader('Content-Type', 'text/markdown; charset=UTF-8')
+        ->getContent();
+
+    expect($markdown)
+        ->toContain('I build the register of record for collective redress.')
+        ->not->toContain('Read my writing')
+        ->not->toContain('RSS');
+});
+
+test('llms.txt indexes the published thoughts', function () {
+    $this->get('/llms.txt')
+        ->assertOk()
+        ->assertSee('[How a case gets found]('.config('app.url').'/thought/how-a-case-gets-found.md)', false)
+        ->assertDontSee('Not yet');
+});
+
+test('llms-full.txt carries the about page and every thought in full', function () {
+    $this->get('/llms-full.txt')
+        ->assertOk()
+        ->assertSee('Righted')
+        ->assertSee('The hard part happens **early**.', false);
+});
+
+test('the sitemap lists the pages and published thoughts', function () {
+    $this->get('/sitemap.xml')
+        ->assertOk()
+        ->assertSee(config('app.url').'/about', false)
+        ->assertSee(config('app.url').'/thought/how-a-case-gets-found', false)
+        ->assertDontSee('not-yet');
+});
+
+test('the feed carries published thoughts', function () {
+    $this->get('/feed')
+        ->assertOk()
+        ->assertSee('How a case gets found')
+        ->assertDontSee('Not yet');
+});

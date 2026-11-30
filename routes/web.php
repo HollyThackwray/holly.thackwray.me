@@ -1,0 +1,60 @@
+<?php
+
+use App\Http\Controllers\AgentFilesController;
+use App\Http\Controllers\ListThoughtsController;
+use App\Http\Controllers\ShowHomeController;
+use App\Http\Controllers\ShowThoughtController;
+use App\Markdown\MarkdownAnswer;
+use App\Services\ContentParser;
+use App\Support\PageMeta;
+use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Route;
+use Spatie\MarkdownResponse\Middleware\ProvideMarkdownResponse;
+
+Route::feeds();
+
+Route::get('/sitemap.xml', [AgentFilesController::class, 'sitemap'])->name('sitemap');
+Route::get('/llms.txt', [AgentFilesController::class, 'llms'])->name('llms');
+Route::get('/llms-full.txt', [AgentFilesController::class, 'llmsFull'])->name('llms.full');
+
+// Every page also answers in markdown, at its `.md` address (`/index.md` for home) or to `Accept: text/markdown`.
+Route::middleware(ProvideMarkdownResponse::class)->group(function () {
+    Route::get('/', ShowHomeController::class)->name('home');
+
+    Route::get('/about', function (PageMeta $meta) {
+        $meta->title('About')->description(config('seo.description'));
+
+        return view('about');
+    })->name('about');
+
+    Route::get('/thoughts', ListThoughtsController::class)->name('thoughts.index');
+
+    // A thought answers markdown itself, from the file as written.
+    Route::get('/thought/{slug}', ShowThoughtController::class)
+        ->withoutMiddleware(ProvideMarkdownResponse::class)
+        ->name('thoughts.show');
+});
+
+if (app()->environment('local')) {
+    Route::get('/drafts', fn (ContentParser $parser) => view('drafts.index', [
+        'drafts' => $parser->getDrafts(),
+        'scheduled' => $parser->getScheduledThoughts(),
+    ]))->name('drafts.index');
+
+    Route::get('/draft/{slug}', function (Request $request, string $slug, ContentParser $parser, PageMeta $meta) {
+        $draft = $parser->getDraft($slug);
+
+        abort_unless($draft, 404);
+
+        if (MarkdownAnswer::wanted($request)) {
+            return MarkdownAnswer::post($draft);
+        }
+
+        $meta->title($draft->title)->description($draft->description);
+
+        return view('thoughts.show', ['thought' => $draft, 'moreThoughts' => collect()]);
+    })->name('drafts.show');
+
+    // The page public/og-image.png is screenshotted from: see README.
+    Route::get('/og', fn () => view('og'))->name('og');
+}
