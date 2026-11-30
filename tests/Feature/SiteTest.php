@@ -92,3 +92,11 @@ test('the feed carries published thoughts', function () {
         ->assertSee('How a case gets found')
         ->assertDontSee('Not yet');
 });
+
+test('the feed opens in a browser as a page, through a stylesheet the site serves', function () {
+    $feed = $this->get('/feed')->assertOk()->getContent();
+
+    expect($feed)->toMatch('/<\?xml-stylesheet href="([^"]+)"/');
+    preg_match('/<\?xml-stylesheet href="([^"]+)"/', $feed, $match);
+    expect(public_path(ltrim($match[1], '/')))->toBeFile();
+});

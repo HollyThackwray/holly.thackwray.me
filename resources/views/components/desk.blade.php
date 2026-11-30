@@ -227,18 +227,27 @@
     </div>
 </x-window>
 
-{{-- A macOS menu bar: the h, a Subscribe item for the feed, and the time where Holly is (resources/js/menubar.js keeps it current). --}}
+{{-- A macOS menu bar: the h, a Subscribe menu, and the time where Holly is (resources/js/menubar.js keeps it current and places the menu). --}}
 @php($location = config('seo.location'))
 <header class="menubar fixed inset-x-0 top-0 z-30 hidden lg:flex" data-markdown-skip data-menubar>
-    <a href="#intro" class="menubar-item" aria-label="Holly Thackwray, back to the start"><svg viewBox="0 0 32 32" class="size-3.5" aria-hidden="true"><path fill="currentColor" transform="matrix(0.02021 0 0 -0.02021 2.916 31)" d="M449 1429V144Q449 115 457 102Q466 89 483 83L524 73Q553 61 553 38Q553 0 504 0H122Q98 0 87 10Q75 19 75 36Q75 49 83 58Q91 67 109 73L151 83Q169 89 178 102Q186 115 186 143V1274Q186 1296 179 1306Q172 1316 156 1319L99 1322Q82 1325 75 1333Q68 1341 68 1353Q68 1368 77 1377Q86 1385 109 1394L302 1461Q335 1473 356 1479Q376 1484 393 1484Q421 1484 435 1469Q449 1454 449 1429ZM420 682 380 723 419 758Q540 867 627 913Q714 960 792 960Q912 960 977 881Q1043 801 1058 666L1117 147Q1120 117 1128 103Q1136 88 1155 83L1193 73Q1210 67 1218 58Q1226 49 1226 36Q1226 19 1215 10Q1204 0 1179 0H793Q744 0 744 38Q744 61 773 73L815 83Q835 89 845 103Q855 118 851 147L796 629Q786 718 751 762Q716 807 649 807Q606 807 559 784Q512 761 460 716Z"/></svg></a>
+    <a href="#intro" class="menubar-item" aria-label="Holly Thackwray, back to the start"><svg viewBox="0 0 32 32" class="size-4" aria-hidden="true"><path fill="currentColor" transform="matrix(0.02021 0 0 -0.02021 2.916 31)" d="M449 1429V144Q449 115 457 102Q466 89 483 83L524 73Q553 61 553 38Q553 0 504 0H122Q98 0 87 10Q75 19 75 36Q75 49 83 58Q91 67 109 73L151 83Q169 89 178 102Q186 115 186 143V1274Q186 1296 179 1306Q172 1316 156 1319L99 1322Q82 1325 75 1333Q68 1341 68 1353Q68 1368 77 1377Q86 1385 109 1394L302 1461Q335 1473 356 1479Q376 1484 393 1484Q421 1484 435 1469Q449 1454 449 1429ZM420 682 380 723 419 758Q540 867 627 913Q714 960 792 960Q912 960 977 881Q1043 801 1058 666L1117 147Q1120 117 1128 103Q1136 88 1155 83L1193 73Q1210 67 1218 58Q1226 49 1226 36Q1226 19 1215 10Q1204 0 1179 0H793Q744 0 744 38Q744 61 773 73L815 83Q835 89 845 103Q855 118 851 147L796 629Q786 718 751 762Q716 807 649 807Q606 807 559 784Q512 761 460 716Z"/></svg></a>
     <span class="menubar-item font-semibold">Holly Thackwray</span>
+    <button type="button" class="menubar-item" popovertarget="menu-subscribe" data-menu>Subscribe</button>
 
-    <a href="{{ url('/feed') }}" class="menubar-item ml-auto" target="_blank" title="The Atom feed: paste it into any feed reader">
-        <svg viewBox="0 0 16 16" class="size-3" aria-hidden="true"><circle cx="3" cy="13" r="2" fill="currentColor" /><path d="M1.5 7.5a7 7 0 0 1 7 7M1.5 2a12.5 12.5 0 0 1 12.5 12.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" /></svg>
-        Subscribe
-    </a>
-    <span class="menubar-item text-muted" data-status></span>
-    <time class="menubar-item tabular-nums" data-clock data-zone="{{ $location['timezone'] }}" data-place="{{ $location['place'] }}">{{ now($location['timezone'])->format('D H:i') }} {{ $location['place'] }}</time>
+    <div id="menu-subscribe" class="menu" popover>
+        <button type="button" class="menu-row" data-copy="{{ url('/feed') }}">Copy feed link</button>
+        {{-- Not a link to /feed itself: Chrome no longer styles a feed, so a browser shows raw XML there. --}}
+        <a class="menu-row" href="https://feedly.com/i/subscription/feed/{{ rawurlencode(url('/feed')) }}" target="_blank">Add to Feedly</a>
+        <p class="menu-note">New thoughts as they go up. Paste the link into any feed reader.</p>
+        <hr>
+        @foreach (config('socials') as $social)
+            <a class="menu-row" href="{{ $social['url'] }}" target="_blank" rel="me">Follow on {{ $social['name'] }}</a>
+        @endforeach
+    </div>
+
+    <span class="menubar-item ml-auto text-muted" data-status></span>
+    <x-menubar-apps />
+    <time class="menubar-item tabular-nums" data-clock data-zone="{{ $location['timezone'] }}">{{ now($location['timezone'])->format('D j M H:i') }}</time>
 </header>
 
 {{-- The timeline is a Dock: an app per panel, magnified under the pointer (resources/js/dock.js). --}}

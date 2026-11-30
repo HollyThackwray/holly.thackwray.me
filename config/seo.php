@@ -10,5 +10,5 @@ return [
     'twitter' => '@Hollsay',
     'email' => 'holly@steddle.com',
     // Where Holly is now: the menu bar's clock shows this time. Flip it when she moves.
-    'location' => ['place' => 'Netherlands', 'timezone' => 'Europe/Amsterdam'],
+    'location' => ['timezone' => 'Europe/Amsterdam'],
 ];
