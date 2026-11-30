@@ -230,10 +230,15 @@
                         @break
                     @case('contact')
                         <svg viewBox="0 0 32 32" class="size-full">
-                            <defs><linearGradient id="dock-mail" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#5ab8f7" /><stop offset="1" stop-color="#1f7ee8" /></linearGradient></defs>
+                            <defs>
+                                <linearGradient id="dock-mail" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#62c0fa" /><stop offset="1" stop-color="#1a72e0" /></linearGradient>
+                                <linearGradient id="dock-mail-paper" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" /><stop offset="1" stop-color="#eef3f8" /></linearGradient>
+                            </defs>
                             <rect width="32" height="32" rx="7" fill="url(#dock-mail)" />
-                            <rect x="6" y="9.5" width="20" height="13.5" rx="1.8" fill="#fff" />
-                            <path d="M6.6 10.4 16 17.4l9.4-7" fill="none" stroke="#1f7ee8" stroke-width="1.3" stroke-linejoin="round" />
+                            <rect x="5" y="9.6" width="22" height="14.6" rx="1.6" fill="#0b3d8a" opacity=".22" />
+                            <rect x="5" y="8.6" width="22" height="14.6" rx="1.6" fill="url(#dock-mail-paper)" />
+                            <path d="M6 22.4 13.3 16.2M26 22.4 18.7 16.2" stroke="#d5dfea" stroke-width=".7" stroke-linecap="round" />
+                            <path d="M5.7 9.4 16 16.8l10.3-7.4" fill="none" stroke="#b7c6d8" stroke-width=".9" stroke-linecap="round" stroke-linejoin="round" />
                         </svg>
                         @break
                 @endswitch

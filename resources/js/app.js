@@ -10,6 +10,16 @@ import { shell } from './terminal';
 import { type } from './type';
 import { windows } from './windows';
 
+// A link off the site opens in a new tab, so the desk stays where it was. Set on click, so it covers links in windows fetched later too.
+document.addEventListener('click', (event) => {
+    const link = event.target.closest('a[href]');
+
+    if (link && /^https?:$/.test(link.protocol) && link.origin !== location.origin) {
+        link.target = '_blank';
+        link.rel = 'noopener';
+    }
+}, true);
+
 horizontal(document.querySelector('[data-scroller]'));
 light();
 dock(document.querySelector('[data-dock]'));
