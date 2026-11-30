@@ -4,6 +4,7 @@ const THRESHOLD = 6;
 const REACH = 140;
 const OMEGA = (2 * Math.PI) / 0.55;
 const DAMPING = 0.45;
+const BREAK = 260;
 
 /** Past the edge it pulls harder the further you go: (past * size * c) / (size + c * |past|). */
 const resist = (past) => (past * REACH * 0.55) / (REACH + 0.55 * Math.abs(past));
@@ -11,6 +12,8 @@ const resist = (past) => (past * REACH * 0.55) / (REACH + 0.55 * Math.abs(past))
 /**
  * Every [data-drag] element can be grabbed with a mouse or pen. It's stuck to its spot, so it
  * stretches a little against growing resistance and wobbles back on an underdamped spring.
+ * A [data-drag="detach"] element comes unstuck when pulled past BREAK, then follows the
+ * pointer freely and stays wherever it's dropped.
  */
 export function drag() {
     if (reduced.matches) {
@@ -18,7 +21,8 @@ export function drag() {
     }
 
     for (const element of document.querySelectorAll('[data-drag]')) {
-        const state = { x: 0, y: 0, vx: 0, vy: 0, tx: 0, ty: 0, tilt: 0, held: false, moved: false, running: false };
+        const state = { x: 0, y: 0, vx: 0, vy: 0, tx: 0, ty: 0, tilt: 0, held: false, moved: false, running: false, free: false };
+        const detachable = element.dataset.drag === 'detach';
         let start = null;
         let last = performance.now();
 
@@ -39,11 +43,12 @@ export function drag() {
             element.style.rotate = `${state.tilt.toFixed(2)}deg`;
             element.style.scale = state.held ? '1.02' : '';
 
-            const settled = !state.held && Math.abs(state.x) + Math.abs(state.y) + Math.abs(state.vx) + Math.abs(state.vy) < 0.05;
+            const settled = !state.held && Math.abs(state.x - state.tx) + Math.abs(state.y - state.ty) + Math.abs(state.vx) + Math.abs(state.vy) < 0.05;
 
             if (settled) {
                 state.running = false;
-                element.style.translate = element.style.rotate = element.style.scale = '';
+                element.style.rotate = element.style.scale = '';
+                element.style.translate = state.free ? `${state.tx}px ${state.ty}px` : '';
 
                 return;
             }
@@ -56,7 +61,9 @@ export function drag() {
                 return;
             }
 
-            start = { x: event.clientX - resistInverse(state.x), y: event.clientY - resistInverse(state.y) };
+            start = state.free
+                ? { x: event.clientX - state.x, y: event.clientY - state.y }
+                : { x: event.clientX - resistInverse(state.x), y: event.clientY - resistInverse(state.y) };
             state.moved = false;
         });
 
@@ -81,8 +88,15 @@ export function drag() {
                 getSelection()?.removeAllRanges();
             }
 
-            state.tx = resist(dx);
-            state.ty = resist(dy);
+            // Pulled hard enough, it pops off its spot and flies to the pointer, above the panels after it.
+            if (detachable && !state.free && Math.hypot(dx, dy) > BREAK) {
+                state.free = true;
+                Object.assign(element.closest('section').style, { position: 'relative', zIndex: '30' });
+                element.animate({ scale: ['1.2', '1.02'] }, { duration: 280, easing: 'ease-out' });
+            }
+
+            state.tx = state.free ? dx : resist(dx);
+            state.ty = state.free ? dy : resist(dy);
 
             if (!state.running) {
                 state.running = true;
@@ -98,8 +112,12 @@ export function drag() {
 
             start = null;
             state.held = false;
-            state.tx = 0;
-            state.ty = 0;
+
+            if (!state.free) {
+                state.tx = 0;
+                state.ty = 0;
+            }
+
             element.style.cursor = 'grab';
             document.documentElement.style.userSelect = '';
         });

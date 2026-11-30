@@ -106,6 +106,8 @@ export function ripple(canvas) {
     });
 
     addEventListener('pointerdown', (event) => disturb(event.clientX, event.clientY, 70));
+    // Anything else on the desk can disturb the water too, such as Hollsy splashing in.
+    addEventListener('ripple', (event) => disturb(event.detail.x, event.detail.y, event.detail.strength));
     addEventListener('resize', size);
 
     size();

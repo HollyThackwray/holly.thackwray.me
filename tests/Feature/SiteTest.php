@@ -23,6 +23,7 @@ test('the about and thoughts pages render', function (string $path) {
 test('a published thought renders with its search title and article meta', function () {
     $this->get('/thought/how-a-case-gets-found')
         ->assertOk()
+        ->assertSee('~/thoughts/how-a-case-gets-found.md')
         ->assertSee('<strong>early</strong>', false)
         ->assertSee('<title data-markdown-skip>How a class action gets found before anyone files | Holly Thackwray</title>', false)
         ->assertSee('<meta property="og:type" content="article" />', false)

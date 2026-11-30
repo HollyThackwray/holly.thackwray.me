@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers;
 
+use App\Data\Thought;
 use App\Services\ContentParser;
 use App\Support\PageMeta;
 use Illuminate\Contracts\View\View;
@@ -18,6 +19,9 @@ class ListThoughtsController extends Controller
             $thoughts = $parser->getScheduledThoughts()->reverse()->concat($thoughts);
         }
 
-        return view('thoughts.index', ['thoughts' => $thoughts]);
+        return view('thoughts.index', [
+            'thoughts' => $thoughts,
+            'open' => $thoughts->first(fn (Thought $thought) => $thought->isPublished()),
+        ]);
     }
 }

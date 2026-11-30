@@ -1,0 +1,199 @@
+<canvas class="pointer-events-none fixed inset-0 -z-[5] size-full opacity-80 mix-blend-soft-light blur-[2px]" aria-hidden="true" data-markdown-skip data-ripple></canvas>
+
+{{ $slot }}
+
+<div data-scroller data-desk-title="{{ config('seo.home_title') }}" @if ($window) data-markdown-skip @endif>
+    <div class="lg:sticky lg:top-0 lg:h-dvh lg:overflow-hidden" data-viewport>
+        <main class="flex flex-col gap-48 lg:h-full lg:w-max lg:flex-row lg:gap-64" data-track>
+            <section id="intro" class="flex flex-col px-6 pt-20 sm:px-10 lg:h-full lg:justify-center lg:py-[6dvh] lg:pr-7 lg:pl-[8vw]">
+                <p class="w-fit font-mono text-sm" data-drag data-type>Hello world.</p>
+
+                <{{ $window ? 'p' : 'h1' }} class="relative z-20 mt-7 -mb-[0.18em] font-serif text-5xl leading-[0.95] tracking-[-0.015em] sm:text-6xl lg:text-[min(4.5rem,8dvh)]" data-cast="text" data-drag data-perch>Holly<br>Thackwray</{{ $window ? 'p' : 'h1' }}>
+
+                <div class="w-full max-w-[22rem] lg:w-fit lg:max-w-none">
+                    <div class="relative max-sm:mr-6">
+                        <figure data-markdown-skip class="relative z-10 aspect-square overflow-hidden rounded-md lg:h-[38dvh]" data-cast="box" data-drag>
+                            <img src="{{ asset('images/holly-hat.jpg') }}" alt="Holly in a straw hat on a rocky shore, sunlight through the weave on her face" class="size-full scale-120 object-cover object-[50%_30%]" data-float="0.015">
+                        </figure>
+
+                        <button type="button" class="readme-tab" data-window="about" @unless ($window) data-open-on-load @endunless data-markdown-skip>
+                            <span class="size-1.5 rounded-full bg-[#28c840]" aria-hidden="true"></span>
+                            README.md
+                        </button>
+                    </div>
+
+                    <p class="mt-6 text-right font-serif text-xl text-navy" data-float="0.06"><span class="inline-block" data-drag>Founder, builder, Kiwi.</span></p>
+                </div>
+            </section>
+
+            <section id="steddle" class="flex flex-col px-6 sm:px-10 lg:h-full lg:justify-center lg:px-0">
+                <div class="flex flex-wrap items-end gap-x-10 gap-y-8" data-markdown-skip>
+                    <figure class="aspect-[720/479] w-full overflow-hidden rounded-md lg:h-[28dvh] lg:w-auto" data-cast="box" data-drag data-float="-0.03">
+                        <img src="{{ asset('images/holly-young.jpg') }}" alt="Holly as a child" class="size-full object-cover">
+                    </figure>
+
+                    <x-steward class="w-16" data-drag data-float="-0.05" />
+                </div>
+
+                <div data-drag class="max-w-[30rem]" data-float="-0.03">
+                    <h2 class="mt-12 font-serif text-2xl leading-snug text-balance text-navy lg:mt-[7dvh] lg:text-[1.75rem]" data-perch>Justice shouldn't be a luxury product. I'm building Steddle to change that.</h2>
+
+                    <div class="mt-7 space-y-5 text-pretty text-navy lg:text-[0.9375rem] lg:leading-relaxed">
+                        <p>When a company wrongs thousands of people, most of them absorb the loss, because suing costs more than they lost.</p>
+                        <p>I'm co-founder and CEO of <a class="link" href="https://steddle.com">Steddle</a>, the infrastructure that finds those cases early and builds the evidence the investors who pay for lawsuits need to back them.</p>
+                    </div>
+                </div>
+            </section>
+
+            <section id="projects" class="flex flex-col px-6 sm:px-10 lg:h-full lg:justify-center lg:px-0">
+                <figure data-markdown-skip class="aspect-[3/4] w-full max-w-[16rem] overflow-hidden rounded-md lg:h-[36dvh] lg:w-auto lg:max-w-none lg:self-start" data-cast="box" data-drag data-float="-0.02">
+                    <img src="{{ asset('images/holly-fire.jpg') }}" alt="Holly in a cap that reads Nerd, building a fire on a beach below a cliff" class="size-full scale-120 object-cover" data-float="-0.015">
+                </figure>
+
+                <div data-float="-0.02">
+                    <h2 class="mt-10 font-serif text-2xl text-navy lg:mt-[6dvh]" data-perch>Projects</h2>
+
+                    <div class="mt-8 flex flex-wrap gap-x-6 gap-y-6" data-markdown-skip>
+                        @foreach ($projects as $slug => $project)
+                            <button type="button" class="group flex min-w-16 cursor-pointer flex-col items-center gap-1.5 py-1 text-xs text-muted transition-colors hover:text-ink" data-drag="detach" data-window="{{ $slug }}">
+                                <x-folder />
+                                {{ $project['name'] }}
+                            </button>
+                        @endforeach
+                    </div>
+                </div>
+
+                @foreach ($projects as $slug => $project)
+                    <dialog id="window-{{ $slug }}" class="window" aria-labelledby="window-{{ $slug }}-title">
+                        <div class="flex items-center gap-2 border-b border-rule px-4 py-3" data-markdown-skip>
+                            <button type="button" class="relative size-3 rounded-full bg-[#ff5f57] before:absolute before:-inset-4" aria-label="Close" data-close></button>
+                            <span class="size-3 rounded-full bg-[#febc2e]"></span>
+                            <span class="size-3 rounded-full bg-[#28c840]"></span>
+                            <span class="ml-3 truncate font-mono text-xs text-muted">~/projects/{{ $slug }}</span>
+                        </div>
+
+                        <div class="px-6 pt-5 pb-7">
+                            <p class="font-mono text-xs text-muted" data-markdown-skip>README.md</p>
+                            <h3 id="window-{{ $slug }}-title" class="mt-3 font-serif text-2xl text-navy outline-none" tabindex="-1" autofocus>{{ $project['name'] }}@isset($project['year'])<span class="ml-2 font-sans text-sm text-muted tabular-nums">{{ $project['year'] }}</span>@endisset</h3>
+                            <div class="mt-4 space-y-3 text-[0.9375rem] leading-relaxed text-pretty text-navy">
+                                @foreach ($project['about'] as $paragraph)
+                                    <p>{{ $paragraph }}</p>
+                                @endforeach
+                            </div>
+                        </div>
+                    </dialog>
+                @endforeach
+            </section>
+
+            <section id="thoughts" class="flex flex-col px-6 sm:px-10 lg:h-full lg:justify-center lg:px-0">
+                <div data-drag class="max-w-[28rem]" data-float="-0.02">
+                    <div class="flex items-baseline justify-between gap-6">
+                        <h2 class="font-serif text-2xl text-navy" data-perch>Thoughts</h2>
+                        @if ($thoughts->isNotEmpty())
+                            <a href="{{ route('thoughts.index') }}" class="link relative text-sm text-muted before:absolute before:-inset-x-2 before:-inset-y-3.5">All thoughts</a>
+                        @endif
+                    </div>
+
+                    <div class="mt-7 [&_li:last-child_a]:pb-0">
+                        @if ($thoughts->isNotEmpty())
+                            <x-thought-list :thoughts="$thoughts" />
+                        @else
+                            <p class="text-muted">Nothing published yet.</p>
+                        @endif
+                    </div>
+                </div>
+            </section>
+
+            <section id="contact" class="flex flex-col gap-12 px-6 pb-20 sm:px-10 lg:h-full lg:flex-row lg:items-center lg:gap-20 lg:pr-[8vw] lg:pl-0">
+                <figure data-markdown-skip class="aspect-[3/4] w-full max-w-[18rem] shrink-0 overflow-hidden rounded-md lg:h-[46dvh] lg:w-auto lg:max-w-none" data-cast="box" data-drag data-float="0.04">
+                    <img src="{{ asset('images/holly-amsterdam.jpg') }}" alt="Holly on a canal bridge in Amsterdam in autumn" class="size-full scale-120 object-cover" data-float="-0.015">
+                </figure>
+
+                <div data-drag class="max-w-[24rem]" data-float="-0.02">
+                    <h2 class="font-serif text-2xl text-navy" data-perch>Contact</h2>
+
+                    <p class="mt-7 text-pretty text-navy lg:text-[0.9375rem] lg:leading-relaxed">
+                        For interviews and comment, email <a class="link" href="mailto:holly@steddle.com">holly@steddle.com</a>. I'm based in New Zealand and the Netherlands, mostly on CET.
+                    </p>
+
+                    <p class="mt-5 text-pretty text-muted lg:text-sm lg:leading-relaxed">I don't comment on how any case will turn out, what a case or a claim is worth, Steddle's fees, or live cases beyond what's on the public record.</p>
+
+                    <nav class="mt-12 flex flex-wrap gap-x-6 gap-y-4 text-sm text-muted" data-markdown-skip>
+                        @foreach (config('socials') as $social)
+                            <a class="relative transition-colors before:absolute before:-inset-x-2 before:-inset-y-3.5 hover:text-ink" href="{{ $social['url'] }}" rel="me">{{ $social['name'] }}</a>
+                        @endforeach
+                        <a class="relative transition-colors before:absolute before:-inset-x-2 before:-inset-y-3.5 hover:text-ink" href="{{ url('/feed') }}">RSS</a>
+                        <span>&copy; {{ now()->year }} Holly Thackwray</span>
+                    </nav>
+                </div>
+            </section>
+        </main>
+    </div>
+</div>
+{{-- The README: a short bio from the tab on the photo, grown in place into the About page at /about. --}}
+<x-window
+    id="window-about"
+    path="~/about"
+    class="window-pop group"
+    :open="$window === 'about'"
+    :close="$window === 'about' ? route('home') : null"
+    aria-labelledby="window-about-title"
+    data-page-title="About | {{ config('seo.name') }}"
+    :data-grown="$window === 'about'"
+    :data-page-window="$window === 'about'"
+    :data-markdown-skip="in_array($window, ['thought', 'thoughts'], true)"
+>
+    <div class="min-h-0 flex-1 overflow-y-auto overscroll-contain">
+        <div class="px-6 pt-5 pb-7 group-data-grown:pt-8 group-data-grown:pb-14 sm:group-data-grown:px-12" data-terminal>
+            <p class="font-mono text-xs text-muted group-data-grown:hidden" data-markdown-skip>README.md</p>
+            <p class="prompt hidden group-data-grown:block" data-markdown-skip><x-prompt /><span data-command>cat README.md</span></p>
+            <h2 id="window-about-title" class="mt-3 group-data-grown:mt-6 font-serif text-2xl text-navy outline-none group-data-grown:text-4xl group-data-grown:leading-[1.05] group-data-grown:tracking-[-0.01em]" tabindex="-1" autofocus>About me</h2>
+
+            <div class="mt-4 space-y-3 text-[0.9375rem] leading-relaxed text-pretty text-navy group-data-grown:hidden" @if ($window === 'about') data-markdown-skip @endif>
+                <p>I'm co-founder and CEO of <a class="link" href="https://steddle.com">Steddle</a>. It brings down the cost of justice for mass harm by doing the slow, expensive work before a case reaches court.</p>
+                <p>I've been making games since I was 15. One, Bug-Scape!, hit the top 20 of its App Store category in 2020, then dropped off as fast. These days I build little tools for everyday life. In Glance I jot down whatever's on my mind, and AI turns it into tasks, drafts my email replies and follow-ups, preps me for meetings and teaches me a Dutch word a day.</p>
+                <p>I'm finishing a Law and Finance conjoint degree at the University of Auckland. Steddle is where the code, the law and the money meet.</p>
+                <p data-markdown-skip><a class="link text-sm text-muted" href="{{ route('about') }}" data-grow>More about me</a></p>
+            </div>
+
+            <div class="hidden text-navy group-data-grown:block" @unless ($window === 'about') data-markdown-skip @endunless>
+                <div data-output>
+                    <p class="mt-6 text-lg text-muted text-pretty">I'm co-founder and CEO of <a class="link text-ink" href="https://steddle.com">Steddle</a>, a Dutch company building the infrastructure for collective redress.</p>
+
+                    <div class="prose mt-8 border-t border-rule pt-8">
+                        <p>Steddle works on the part of a class action that happens before any court sees it: finding harm that hits many people the same way, and proving it to the standard the investors who pay for lawsuits need. Its cases are European and Australasian.</p>
+
+                        <p>I built Righted in September 2025 to make class actions cheaper and justice easier to reach. Market research led me to Mischa Sigtermans, who had hit the same problem from another angle. We merged our work into Steddle, where Mischa is CPO.</p>
+
+                        <blockquote>
+                            <p>Redress is a finding and proving problem before it's a legal one.</p>
+                        </blockquote>
+
+                        <p>I also lead <a href="https://vcrs.org">VCRS</a>, the Verified Claimant Register Standard, an open standard for proving who stands behind a claim.</p>
+
+                        <h2>Before Steddle</h2>
+
+                        <p>I started building websites for clients at 15 and taught myself to code. In 2020 I shipped Bug-Scape!, a lockdown game that reached the top 20 of its App Store category within weeks. In 2021 I started Gympact, a fitness app that connects you to your gym, your trainers and your friends, then spent nine months perfecting it when I should have been putting it in front of people.</p>
+
+                        <p>I'm finishing a Law and Finance conjoint degree at the University of Auckland and moving to the Netherlands to run Steddle full-time.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</x-window>
+
+<nav class="fixed inset-x-[8vw] bottom-8 z-30 hidden lg:block" aria-label="Timeline" data-markdown-skip data-timeline>
+    <div class="relative h-px bg-rule">
+        <div class="absolute inset-0 origin-left bg-navy" style="transform: scaleX(0)" data-timeline-fill></div>
+
+        @foreach (['intro' => 'Hello', 'steddle' => 'Steddle', 'projects' => 'Projects', 'thoughts' => 'Thoughts', 'contact' => 'Contact'] as $id => $label)
+            <a href="#{{ $id }}" class="group absolute top-0 -translate-x-1/2 before:absolute before:-inset-x-5 before:-top-8 before:-bottom-4" data-tick>
+                <span class="block size-[7px] -translate-y-1/2 rounded-full border border-rule bg-paper transition-colors duration-200 group-hover:border-navy group-data-active:border-navy group-data-active:bg-navy"></span>
+                <span class="absolute bottom-3 left-1/2 -translate-x-1/2 text-[0.6875rem] tracking-wide whitespace-nowrap text-muted transition-colors duration-200 group-hover:text-ink group-data-active:text-ink">{{ $label }}</span>
+            </a>
+        @endforeach
+    </div>
+</nav>
+
+<x-hollsy />

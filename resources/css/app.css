@@ -123,9 +123,386 @@
         }
     }
 
+    /* The README window zooms out of its tab on a spring and shrinks back into it, like an iOS app. */
+    .window-pop {
+        transition: opacity 180ms ease-out, scale 520ms linear(0, 0.24 6%, 0.6 13%, 0.88 21%, 1.03 30%, 1.06 36%, 1.04 44%, 1 55%, 0.99 66%, 1), display 520ms allow-discrete, overlay 520ms allow-discrete;
+
+        @starting-style {
+            opacity: 0;
+            scale: 0.1;
+        }
+
+        &[data-closing] {
+            opacity: 0;
+            scale: 0.1;
+            transition: opacity 220ms ease-in, scale 220ms cubic-bezier(0.55, 0, 1, 0.45);
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            &,
+            &[data-closing] {
+                scale: 1;
+                transition: opacity 150ms ease;
+            }
+        }
+    }
+
+    /*
+     * A page window: a thought, the thoughts, or the README grown into About. Tall and narrow for
+     * reading, scrolled inside, grown out of the link that opened it and shrunk back into it.
+     */
+    .window-page,
+    .window[data-grown] {
+        width: min(40rem, calc(100vw - 2rem));
+        max-width: none;
+        height: min(60rem, calc(100dvh - 3rem));
+        max-height: none;
+
+        &[open] {
+            display: flex;
+            flex-direction: column;
+        }
+    }
+
+    .window-page {
+        transition: opacity 260ms ease-out, scale 460ms cubic-bezier(0.22, 1, 0.36, 1), translate 460ms cubic-bezier(0.22, 1, 0.36, 1), display 460ms allow-discrete, overlay 460ms allow-discrete;
+
+        @starting-style {
+            opacity: 0;
+            scale: 0.15;
+        }
+
+        &[data-closing] {
+            opacity: 0;
+            scale: 0.15;
+            transition: opacity 240ms ease-in, scale 260ms cubic-bezier(0.55, 0, 1, 0.45), translate 260ms cubic-bezier(0.55, 0, 1, 0.45);
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            &,
+            &[data-closing] {
+                scale: 1;
+                translate: none;
+                transition: opacity 150ms ease;
+            }
+        }
+    }
+
+    .window-notes {
+        width: min(66rem, calc(100vw - 2rem));
+        height: min(46rem, calc(100dvh - 3rem));
+    }
+
+    /* On a phone a page window is a full-screen sheet that slides up from the bottom. */
+    @media (max-width: 47.99rem) {
+        .window-page,
+        .window[data-grown] {
+            width: 100%;
+            height: 100dvh;
+            margin: 0;
+            border-radius: 0;
+        }
+
+        .window-page {
+            @starting-style {
+                opacity: 1;
+                scale: 1;
+                translate: 0 100%;
+            }
+
+            &[data-closing] {
+                opacity: 1;
+                scale: 1;
+                translate: 0 100%;
+            }
+        }
+    }
+
+    /* Already open as the page it was loaded at: no opening to play. */
+    .window[data-instant] {
+        transition: none !important;
+    }
+
+    /* Open from the server, before the script makes it modal: already where it will sit. */
+    .js .window[open]:not(:modal) {
+        position: fixed;
+        inset: 0;
+        z-index: 40;
+    }
+
+    /* Without the script, a page window is the page: an article on the paper, the desk left out. */
+    html:not(.js) body:has(.window[data-page-window][open]) :is([data-scroller], [data-timeline]) {
+        display: none !important;
+    }
+
+    html:not(.js) .window[open] {
+        position: static;
+        height: auto;
+        margin: 2.5rem auto;
+    }
+
+    /* The desk stays put under a page window. */
+    html:has(.window:modal:is(.window-page, [data-grown])) {
+        overflow: hidden;
+    }
+
+    /* "More about me" grows the README where it stands: the frame grows, the text stays its size. */
+    #window-about {
+        view-transition-name: readme;
+    }
+
+    :root {
+        view-transition-name: none;
+    }
+
+    ::view-transition-group(readme) {
+        animation-duration: 420ms;
+        animation-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    ::view-transition-image-pair(readme) {
+        overflow: hidden;
+        border-radius: 0.75rem;
+    }
+
+    ::view-transition-old(readme),
+    ::view-transition-new(readme) {
+        width: 100%;
+        height: 100%;
+        object-fit: none;
+        object-position: top center;
+    }
+
+    /* The README tab, tucked sideways behind the photo's right edge; it slides out a little further on hover. */
+    .readme-tab {
+        position: absolute;
+        top: 1.25rem;
+        left: calc(100% - 0.75rem);
+        display: inline-flex;
+        align-items: center;
+        gap: 0.4rem;
+        padding: 0.8rem 0.45rem 0.8rem 1.05rem;
+        border-radius: 0 0.6rem 0.6rem 0;
+        writing-mode: vertical-rl;
+        background: var(--color-paper);
+        box-shadow: 0 0 0 1px var(--color-rule), 0 6px 14px -8px var(--color-shadow);
+        color: var(--color-muted);
+        font-family: var(--font-mono);
+        font-size: 0.6875rem;
+        cursor: pointer;
+        transition: translate 300ms cubic-bezier(0.23, 1, 0.32, 1), color 150ms ease-out;
+
+        &:hover,
+        &:focus-visible {
+            translate: 4px 0;
+            color: var(--color-ink);
+        }
+    }
+
     /* Hidden until the script types it, so the full text never flashes first. */
     .js [data-type] {
         visibility: hidden;
+    }
+
+    /* The terminal in a window: a prompt line, typed before its output shows. */
+    .prompt {
+        font-family: var(--font-mono);
+        font-size: 0.8125rem;
+        line-height: 1.6;
+        overflow-wrap: anywhere;
+    }
+
+    /* Hidden until typed; if the script never gets to it, both show after a moment anyway. */
+    .js [data-command] {
+        visibility: hidden;
+        animation: shown 0s 2s forwards;
+    }
+
+    .js [data-output]:not([data-shown]) {
+        opacity: 0;
+        animation: shown 0s 2s forwards;
+    }
+
+    [data-output][data-shown] {
+        animation: output 220ms cubic-bezier(0.23, 1, 0.32, 1);
+    }
+
+    @keyframes shown {
+        to {
+            opacity: 1;
+            visibility: visible;
+        }
+    }
+
+    @keyframes output {
+        from {
+            opacity: 0;
+            translate: 0 6px;
+        }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+        [data-output][data-shown] {
+            animation: none;
+        }
+    }
+
+    /* The live prompt along the bottom of a page window. */
+    .shell-input {
+        flex: 1;
+        min-width: 0;
+        background: transparent;
+        color: var(--color-ink);
+        caret-color: var(--color-ink);
+        outline: none;
+    }
+
+    /* The figures: Steward in Steddle's green and bone, and Hollsy in pixels. Each part is a layer the idles move. */
+    .stone {
+        position: relative;
+        display: block;
+        aspect-ratio: 1;
+        cursor: pointer;
+        touch-action: manipulation;
+        -webkit-tap-highlight-color: transparent;
+
+        & .inner, & .layer, & svg {
+            position: absolute;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            overflow: visible;
+        }
+
+        & .cap, & .cap-play {
+            transition: transform 280ms cubic-bezier(0.2, 0.7, 0.2, 1);
+        }
+
+        & .eyes {
+            transition: transform 160ms cubic-bezier(0.23, 1, 0.32, 1);
+        }
+
+        &:focus-visible {
+            outline: 2px solid var(--color-accent);
+            outline-offset: 6px;
+            border-radius: 0.5rem;
+        }
+    }
+
+    /* Steward: the mark's cap and body, his cap riding one unit up. */
+    .stone[data-kind='steward'] {
+        --stone: #0b231c;
+        color: var(--stone);
+
+        @media (prefers-color-scheme: dark) {
+            --stone: #f1f2ea;
+        }
+
+        & svg path {
+            fill: currentColor;
+        }
+
+        & .eyes svg path {
+            fill: var(--color-paper);
+        }
+
+        & .inner {
+            transform: translateY(1.5625%);
+        }
+
+        & .cap {
+            transform: translateY(-3.125%);
+        }
+
+        & .cap, & .cap-play {
+            transform-origin: 50% 27.5%;
+        }
+
+        & .eyes-play, & .lid-play {
+            transform-origin: 50% 58%;
+        }
+
+        & .wink-play {
+            transform-origin: 60% 58%;
+        }
+    }
+
+    /* Hollsy: her hat turns about its crown, and her eyes sit on row 7 of the sprite. */
+    .stone[data-kind='hollsy'] {
+        & .cap, & .cap-play {
+            transform-origin: 50% 22%;
+        }
+
+        & .eyes-play, & .lid-play {
+            transform-origin: 50% 47%;
+        }
+
+        & .wink-play {
+            transform-origin: 66% 47%;
+        }
+    }
+
+    /* Hollsy on the desk: placed by resources/js/hollsy.js, from 64rem up and only with motion. Two screen pixels a sprite pixel. */
+    .hollsy {
+        position: fixed;
+        top: 0;
+        left: 0;
+        z-index: 30;
+        width: 2rem;
+        visibility: hidden;
+        cursor: grab;
+        touch-action: none;
+        user-select: none;
+
+        &[data-shown] {
+            visibility: visible;
+        }
+
+        &[data-state='held'] {
+            cursor: grabbing;
+        }
+
+        & .stone {
+            transform-origin: 50% 100%;
+        }
+
+        /* Swimming, she's in up to her shoulders. */
+        &[data-state='swim'] .stone {
+            clip-path: inset(-200% -200% 34% -200%);
+        }
+
+        /* Asleep: her hat comes down over her eyes. */
+        &[data-state='sleep'] {
+            & .cap {
+                transform: translateY(18.75%);
+            }
+
+            &::after {
+                content: 'z';
+                position: absolute;
+                bottom: 100%;
+                left: 70%;
+                font: 0.75rem/1 var(--font-mono);
+                color: var(--color-muted);
+                animation: snore 2.4s ease-out infinite;
+            }
+        }
+    }
+
+    @keyframes snore {
+        from {
+            opacity: 0;
+            translate: 0 0.25rem;
+        }
+
+        30% {
+            opacity: 1;
+        }
+
+        to {
+            opacity: 0;
+            translate: 0.5rem -0.75rem;
+        }
     }
 
     /* The terminal cursor after the typed greeting. */

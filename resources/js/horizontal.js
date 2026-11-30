@@ -160,7 +160,7 @@ export function horizontal(scroller) {
 
     // A sideways swipe or a left and right arrow move the timeline too, instead of the browser's back gesture.
     addEventListener('wheel', (event) => {
-        if (wide.matches && Math.abs(event.deltaX) > Math.abs(event.deltaY)) {
+        if (wide.matches && !document.querySelector('dialog:modal') && Math.abs(event.deltaX) > Math.abs(event.deltaY)) {
             event.preventDefault();
             scrollBy({ top: event.deltaX * (event.deltaMode === 1 ? 16 : 1), behavior: 'instant' });
         }
@@ -169,7 +169,7 @@ export function horizontal(scroller) {
     addEventListener('keydown', (event) => {
         const step = { ArrowRight: 1, ArrowLeft: -1 }[event.key];
 
-        if (wide.matches && step && !event.target.closest('input, textarea, [contenteditable]')) {
+        if (wide.matches && step && !document.querySelector('dialog:modal') && !event.target.closest('input, textarea, [contenteditable]')) {
             event.preventDefault();
             scrollBy({ top: step * innerWidth * 0.25, behavior: 'instant' });
         }

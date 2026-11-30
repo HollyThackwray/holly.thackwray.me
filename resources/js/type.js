@@ -1,7 +1,10 @@
 const reduced = matchMedia('(prefers-reduced-motion: reduce)');
 
-/** Types a [data-type] element's text out like a terminal, then leaves a blinking caret. */
-export function type(element) {
+/**
+ * Types an element's text out like a terminal, then leaves a blinking caret. `done` runs once
+ * the last character is down, with the caret, at once when motion is reduced.
+ */
+export function type(element, { delay = 450, pace = 55, done = () => {} } = {}) {
     if (!element) {
         return;
     }
@@ -19,6 +22,7 @@ export function type(element) {
 
     if (reduced.matches) {
         typed.textContent = text;
+        done(caret);
 
         return;
     }
@@ -29,9 +33,11 @@ export function type(element) {
         typed.textContent = text.slice(0, ++index);
 
         if (index < text.length) {
-            setTimeout(next, 55 + Math.random() * 70);
+            setTimeout(next, pace + Math.random() * pace * 1.3);
+        } else {
+            done(caret);
         }
     };
 
-    setTimeout(next, 450);
+    setTimeout(next, delay);
 }
