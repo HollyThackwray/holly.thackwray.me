@@ -1,0 +1,56 @@
+/**
+ * What Hollsy says. She's Holly at 32 pixels tall, so every line is in Holly's voice and only says what's true
+ * about her. Edit freely: each list is picked from at random.
+ */
+export const LINES = {
+    hello: ["Hi, I'm Holly. The small one. Press H to drive me."],
+    idle: [
+        "I'm also the CEO of this website.",
+        "Justice shouldn't be a luxury product. Neither should hats.",
+        'In 2020 I made a game where toilet paper was money. It was 2020.',
+        'Bug-Scape hit the top 20. Then it found the bottom.',
+        "I once spent nine months perfecting an app. I'm better now. Mostly.",
+        'Kiwi in Amsterdam. Still looking for a hill.',
+        'Six months of law school left. I fly home for exams.',
+        'Law, finance and code. I picked all three.',
+        'Press H. I dare you.',
+        "Throw me. I'm keeping score.",
+    ],
+    dutch: [
+        'gezellig: cosy, but with people.',
+        'uitwaaien: a walk in the wind to clear your head.',
+        'fiets: a bike. Look both ways, then look again.',
+        'hagelslag: chocolate sprinkles. For breakfast. On bread.',
+        'lekker: good. For food, weather and most things.',
+        'doe normaal: act normal. Working on it.',
+    ],
+    letters: ['These letters are load-bearing.', 'Standing on my own name. Very founder.', 'Fraunces has great footing.', 'Mind the serifs.'],
+    water: ['The ripples are a feature.', 'Swimming in my own website.', 'Amsterdam has canals. I came prepared.'],
+    window: ["I'll wait.", 'Good one. I wrote it.', "Take your time. I'm reading too.", 'Scroll slower, my legs are 4 pixels long.'],
+    poked: ['Hey!', 'Rude.', "Technically that's battery. I study law.", "I'll be filing a claim."],
+    thrown: ['Weeee!', 'This is a class action now.', "Put me down, I'm the CEO."],
+    woke: ["I wasn't asleep.", 'Just resting my eyes.', 'Five more minutes.'],
+    steward: ['Boo!', 'Hi Steward!', "He scares easily. He's a rock."],
+    folder: (name) => `I built ${name}. Stand on it with me.`,
+    dizzy: ['Seeing stars.', 'Which one of you is the real cursor?', 'Like a red-eye to Auckland.', 'I need a minute. Maybe two.'],
+    detached: ['Who pulled that?!', 'Structural failure.'],
+    dive: ['Cannonball!'],
+    drive: {
+        on: "You're driving. A and D to walk, space to jump twice, S to dive, F to fish, Esc to stop.",
+        off: "Thanks. I'll take it from here.",
+    },
+    fish: {
+        bite: '!',
+        early: 'Too early. You scared it off.',
+        miss: 'It got away.',
+        caught: (title) => `Caught a thought: ${title}. Click to read it.`,
+        dry: 'No water in here.',
+        land: 'I need to be in the water for that.',
+    },
+    swap: 'Hat swap!',
+    swapBack: 'Mine, thanks.',
+    record: (distance) => `New record: ${distance} px!`,
+    score: (distance, best) => `${distance} px. Record: ${best} px.`,
+    konami: 'Eight-bit mode. Lockdown 2020 called.',
+    dance: '♪',
+};

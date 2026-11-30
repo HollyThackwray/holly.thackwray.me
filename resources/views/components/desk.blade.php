@@ -6,9 +6,23 @@
     <div class="lg:sticky lg:top-0 lg:h-dvh lg:overflow-hidden" data-viewport>
         <main class="flex flex-col gap-48 lg:h-full lg:w-max lg:flex-row lg:gap-64" data-track>
             <section id="intro" class="flex flex-col px-6 pt-20 sm:px-10 lg:h-full lg:justify-center lg:py-[6dvh] lg:pr-7 lg:pl-[8vw]">
-                <p class="w-fit font-mono text-sm" data-drag data-type>Hello world.</p>
+                {{-- The greeting is a terminal: it types itself, then takes the same commands as a page window's prompt. Its lines grow upward, so nothing below moves. --}}
+                <div class="desk-shell w-fit font-mono text-sm" data-drag>
+                    <div class="desk-shell-lines" data-shell>
+                        <p data-type>Hello world.</p>
+                        <div data-history aria-live="polite" data-markdown-skip></div>
+                        <form data-markdown-skip>
+                            <label class="contents">
+                                <x-prompt />
+                                <span class="sr-only">Type a command, for example help</span>
+                                <span class="caret" aria-hidden="true"></span>
+                                <input type="text" class="shell-input" placeholder="help" autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="go">
+                            </label>
+                        </form>
+                    </div>
+                </div>
 
-                <{{ $window ? 'p' : 'h1' }} class="relative z-20 mt-7 -mb-[0.18em] font-serif text-5xl leading-[0.95] tracking-[-0.015em] sm:text-6xl lg:text-[min(4.5rem,8dvh)]" data-cast="text" data-drag data-perch>Holly<br>Thackwray</{{ $window ? 'p' : 'h1' }}>
+                <{{ $window ? 'p' : 'h1' }} class="relative z-20 mt-5 -mb-[0.18em] font-serif text-5xl leading-[0.95] tracking-[-0.015em] sm:text-6xl lg:text-[min(4.5rem,8dvh)]" data-cast="text" data-drag data-perch>Holly<br>Thackwray</{{ $window ? 'p' : 'h1' }}>
 
                 <div class="w-full max-w-[22rem] lg:w-fit lg:max-w-none">
                     <div class="relative max-sm:mr-6">
@@ -183,17 +197,49 @@
     </div>
 </x-window>
 
-<nav class="fixed inset-x-[8vw] bottom-8 z-30 hidden lg:block" aria-label="Timeline" data-markdown-skip data-timeline>
-    <div class="relative h-px bg-rule">
-        <div class="absolute inset-0 origin-left bg-navy" style="transform: scaleX(0)" data-timeline-fill></div>
+{{-- The timeline is a Dock: an app per panel, magnified under the pointer (resources/js/dock.js). --}}
+<nav class="dock fixed bottom-3 left-1/2 z-30 hidden -translate-x-1/2 lg:flex" aria-label="Timeline" data-markdown-skip data-timeline data-dock>
+    <span class="dock-bar" aria-hidden="true" data-dock-bar></span>
 
-        @foreach (['intro' => 'Hello', 'steddle' => 'Steddle', 'projects' => 'Projects', 'thoughts' => 'Thoughts', 'contact' => 'Contact'] as $id => $label)
-            <a href="#{{ $id }}" class="group absolute top-0 -translate-x-1/2 before:absolute before:-inset-x-5 before:-top-8 before:-bottom-4" data-tick>
-                <span class="block size-[7px] -translate-y-1/2 rounded-full border border-rule bg-paper transition-colors duration-200 group-hover:border-navy group-data-active:border-navy group-data-active:bg-navy"></span>
-                <span class="absolute bottom-3 left-1/2 -translate-x-1/2 text-[0.6875rem] tracking-wide whitespace-nowrap text-muted transition-colors duration-200 group-hover:text-ink group-data-active:text-ink">{{ $label }}</span>
-            </a>
-        @endforeach
-    </div>
+    @foreach (['intro' => 'Hello', 'steddle' => 'Steddle', 'projects' => 'Projects', 'thoughts' => 'Thoughts', 'contact' => 'Contact'] as $id => $label)
+        <a href="#{{ $id }}" class="dock-item" aria-label="{{ $label }}" data-tick>
+            <span class="dock-label" aria-hidden="true">{{ $label }}</span>
+            <span class="dock-icon">
+                @switch($id)
+                    @case('intro')
+                        <img src="{{ asset('images/holly-hat.jpg') }}" alt="" class="size-full rounded-[22%] object-cover object-[50%_30%]">
+                        @break
+                    @case('steddle')
+                        <svg viewBox="0 0 32 32" class="size-full rounded-[22%] bg-[#0b231c]">
+                            <g transform="translate(4 5) scale(0.75)">
+                                <path fill="#f1f2ea" d="M6.8 14.5h18.4L28 27H4Z" />
+                                <path fill="#0b231c" d="M11.4 21V17.5a1.4 1.4 0 0 1 2.8 0V21ZM17.8 21V17.5a1.4 1.4 0 0 1 2.8 0V21Z" />
+                                <path fill="#f1f2ea" d="M1 12.6C1 8.1 7.4 5 16 5s15 3.1 15 7.6Z" />
+                            </g>
+                        </svg>
+                        @break
+                    @case('projects')
+                        <x-folder class="mx-auto mt-[18%] !w-[88%]" />
+                        @break
+                    @case('thoughts')
+                        <svg viewBox="0 0 32 32" class="size-full">
+                            <rect width="32" height="32" rx="7" fill="#fffdf6" />
+                            <path d="M7 0h18a7 7 0 0 1 7 7v2H0V7a7 7 0 0 1 7-7Z" fill="#f5c542" />
+                            <path d="M5 15h22M5 20h22M5 25h15" stroke="#d9d3c4" stroke-width="1.2" />
+                        </svg>
+                        @break
+                    @case('contact')
+                        <svg viewBox="0 0 32 32" class="size-full">
+                            <defs><linearGradient id="dock-mail" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#5ab8f7" /><stop offset="1" stop-color="#1f7ee8" /></linearGradient></defs>
+                            <rect width="32" height="32" rx="7" fill="url(#dock-mail)" />
+                            <rect x="6" y="9.5" width="20" height="13.5" rx="1.8" fill="#fff" />
+                            <path d="M6.6 10.4 16 17.4l9.4-7" fill="none" stroke="#1f7ee8" stroke-width="1.3" stroke-linejoin="round" />
+                        </svg>
+                        @break
+                @endswitch
+            </span>
+        </a>
+    @endforeach
 </nav>
 
 <x-hollsy />

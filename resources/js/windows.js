@@ -99,7 +99,7 @@ function plain(event) {
 }
 
 function wire(dialog) {
-    shell(dialog);
+    shell(dialog.querySelector('[data-shell]'), () => dialog.querySelector('[data-close]').click());
 
     dialog.querySelector('[data-close]').addEventListener('click', (event) => {
         event.preventDefault();

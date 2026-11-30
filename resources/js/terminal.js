@@ -34,10 +34,15 @@ function go(href) {
     link.remove();
 }
 
-/** The prompt along the bottom of a page window: a few commands that open, list and close windows. */
-export function shell(dialog) {
-    const element = dialog.querySelector('[data-shell]');
+/** The panels of the desk, by the names `cd` takes. */
+const PANELS = { '~': 'intro', hello: 'intro', steddle: 'steddle', projects: 'projects', contact: 'contact' };
 
+/**
+ * A prompt: the one along the bottom of a page window, or the greeting on the desk. Both take the same
+ * commands, which open, list and close windows, move along the desk and talk to Hollsy. `close` closes
+ * the window the prompt is in; the desk's has none.
+ */
+export function shell(element, close = null) {
     if (!element) {
         return;
     }
@@ -55,7 +60,17 @@ export function shell(dialog) {
             history.append(p);
         }
 
-        history.scrollTop = history.scrollHeight;
+        scroll();
+    };
+
+    // The newest line stays in view: the window's history scrolls, and so does the desk's whole terminal.
+    const scroll = () => {
+        for (const box of [history, element]) {
+            box.scrollTop = box.scrollHeight;
+        }
+
+        element.style.setProperty('--room', `${element.getBoundingClientRect().bottom - 24}px`);
+        element.toggleAttribute('data-overflow', element.scrollHeight > element.clientHeight);
     };
 
     const cat = async (name) => {
@@ -66,7 +81,13 @@ export function shell(dialog) {
         }
 
         if (/^readme(\.md)?$/i.test(file) || file === 'about') {
-            return location.assign('/about');
+            return document.querySelector('[data-window="about"]')?.click() ?? location.assign('/about');
+        }
+
+        const project = document.querySelector(`[data-drag="detach"][data-window="${CSS.escape(file.toLowerCase())}"]`);
+
+        if (project) {
+            return project.click();
         }
 
         const slug = encodeURIComponent(file.replace(/^thoughts\//, '').replace(/\.md$/, ''));
@@ -76,18 +97,58 @@ export function shell(dialog) {
     };
 
     const commands = {
-        help: () => print('ls              list the thoughts', 'cat <file>      read one, e.g. cat high-agency-with-ai.md', 'cat README.md   about me', 'cd ~            close this window', 'clear, whoami and pwd work too.'),
+        help: () =>
+            print(
+                'ls              list the thoughts',
+                'cat <file>      read one, e.g. cat high-agency-with-ai.md',
+                'cat README.md   about me',
+                'read            read the open thought one word at a time',
+                'open <project>  e.g. open glance',
+                close ? 'cd ~            close this window' : 'cd <place>      steddle, projects, contact or ~',
+                'hollsy          ask Hollsy to do something',
+                'clear, whoami and pwd work too.',
+            ),
         ls: (arg) => (['', '.', 'thoughts', 'thoughts/'].includes(arg) ? go('/thoughts') : print(`ls: ${arg}: No such file or directory`)),
         cat,
         open: cat,
         less: cat,
-        cd: (arg) => (['thoughts', 'thoughts/'].includes(arg) ? go('/thoughts') : dialog.querySelector('[data-close]').click()),
-        exit: () => dialog.querySelector('[data-close]').click(),
+        cd: (arg) => {
+            const place = arg.replace(/\/$/, '').toLowerCase() || '~';
+
+            if (place === 'thoughts') {
+                return go('/thoughts');
+            }
+
+            if (close) {
+                return close();
+            }
+
+            PANELS[place] ? go(`#${PANELS[place]}`) : print(`cd: no such file or directory: ${arg}`);
+        },
+        read: () => {
+            const start = element.closest('dialog')?.querySelector('[data-reader]');
+            start?.checkVisibility() ? start.click() : print('read: open a thought first, e.g. cat high-agency-with-ai.md');
+        },
+        exit: () => (close ? close() : print('There is no leaving. Try cd contact.')),
         clear: () => history.replaceChildren(),
         whoami: () => print('holly'),
         pwd: () => print(`/Users/holly${location.pathname === '/' ? '' : location.pathname}`),
-        sudo: () => print('holly is not in the sudoers file. This incident will be reported.'),
+        sudo: (arg) => print(/^hollsy\b/.test(arg) ? 'hollsy is not in the sudoers file either. She is 32 pixels tall.' : 'holly is not in the sudoers file. This incident will be reported.'),
+        hollsy: (arg) => {
+            const [verb = '', ...words] = arg.split(/\s+/);
+            const replies = { jump: 'hollsy: boing', dance: 'hollsy: dancing', sleep: 'hollsy: zzz', wake: 'hollsy: awake', fish: 'hollsy: casting', say: words.length ? '' : 'usage: hollsy say <words>' };
+
+            if (!(verb in replies)) {
+                return print('usage: hollsy jump | dance | sleep | wake | fish | say <words>', 'On the desk: press H to drive her, click a letter to send her, throw her for a score.');
+            }
+
+            dispatchEvent(new CustomEvent('hollsy', { detail: { verb, text: words.join(' ') } }));
+            replies[verb] && print(replies[verb]);
+        },
     };
+
+    // A click anywhere on the prompt puts the cursor in it, unless it was selecting text to copy.
+    element.addEventListener('click', () => getSelection().isCollapsed && input.focus());
 
     form.addEventListener('submit', (event) => {
         event.preventDefault();
@@ -104,7 +165,7 @@ export function shell(dialog) {
             (commands[name.toLowerCase()] ?? (() => print(`zsh: command not found: ${name}`, 'Try help.')))(rest.join(' '));
         }
 
-        history.scrollTop = history.scrollHeight;
+        scroll();
     });
 }
 

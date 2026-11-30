@@ -93,6 +93,7 @@ export function drag() {
                 state.free = true;
                 Object.assign(element.closest('section').style, { position: 'relative', zIndex: '30' });
                 element.animate({ scale: ['1.2', '1.02'] }, { duration: 280, easing: 'ease-out' });
+                element.dispatchEvent(new CustomEvent('detach', { bubbles: true }));
             }
 
             state.tx = state.free ? dx : resist(dx);

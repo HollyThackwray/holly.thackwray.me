@@ -1,4 +1,4 @@
-{{-- Hollsy, a 16 by 16 pixel Holly who lives on the desk: she perches on the headings, hops letter to letter and swims in the water. Her hat and eyes are layers of their own, so she plays Steward's idles. --}}
+{{-- Hollsy, a 16 by 16 pixel Holly who lives on the desk; resources/js/hollsy.js runs her. Her hat and eyes are layers of their own, so she plays Steward's idles. --}}
 <div class="hollsy" aria-hidden="true" data-markdown-skip data-hollsy>
     <span class="stone" data-kind="hollsy">
         <span class="inner">
@@ -10,4 +10,11 @@
             <span class="layer cap"><span class="layer cap-play" data-play><svg viewBox="0 0 32 32" shape-rendering="crispEdges"><path fill="#cfa660" d="M10 2h2v2h-2zM12 2h2v2h-2zM14 2h2v2h-2zM16 2h2v2h-2zM18 2h2v2h-2zM20 2h2v2h-2zM8 4h2v2h-2zM10 4h2v2h-2zM12 4h2v2h-2zM14 4h2v2h-2zM16 4h2v2h-2zM18 4h2v2h-2zM20 4h2v2h-2zM22 4h2v2h-2zM2 8h2v2h-2zM4 8h2v2h-2zM6 8h2v2h-2zM8 8h2v2h-2zM10 8h2v2h-2zM12 8h2v2h-2zM14 8h2v2h-2zM16 8h2v2h-2zM18 8h2v2h-2zM20 8h2v2h-2zM22 8h2v2h-2zM24 8h2v2h-2zM26 8h2v2h-2zM28 8h2v2h-2z" /><path fill="#233251" d="M8 6h2v2h-2zM10 6h2v2h-2zM12 6h2v2h-2zM14 6h2v2h-2zM16 6h2v2h-2zM18 6h2v2h-2zM20 6h2v2h-2zM22 6h2v2h-2z" /></svg></span></span>
         </span>
     </span>
+    <svg class="rod" viewBox="0 0 56 40" shape-rendering="crispEdges">
+        <path d="M0 20 18 2" stroke="#8a6a3a" stroke-width="2" />
+        <path d="M18 2 44 34" stroke="currentColor" stroke-width="1" opacity=".5" />
+        <g data-bobber><rect x="41" y="31" width="6" height="3" fill="#d0473b" /><rect x="41" y="34" width="6" height="3" fill="#f3eee3" /><rect x="34" y="24" width="20" height="16" fill="transparent" /></g>
+    </svg>
+    <span class="stars" aria-hidden="true"><span><svg viewBox="0 0 5 5" shape-rendering="crispEdges"><path fill="#f5c542" d="M2 0h1v5H2zM0 2h5v1H0z" /><path fill="#fff4c2" d="M2 2h1v1H2z" /></svg></span><span><svg viewBox="0 0 5 5" shape-rendering="crispEdges"><path fill="#f5c542" d="M2 0h1v5H2zM0 2h5v1H0z" /><path fill="#fff4c2" d="M2 2h1v1H2z" /></svg></span><span><svg viewBox="0 0 5 5" shape-rendering="crispEdges"><path fill="#f5c542" d="M2 0h1v5H2zM0 2h5v1H0z" /><path fill="#fff4c2" d="M2 2h1v1H2z" /></svg></span></span>
+    <span class="say" data-say></span>
 </div>

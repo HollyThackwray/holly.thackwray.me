@@ -18,14 +18,6 @@ export function horizontal(scroller) {
         rest: 0,
     }));
 
-    const timeline = document.querySelector('[data-timeline]');
-    const fill = timeline?.querySelector('[data-timeline-fill]');
-    const ticks = [...(timeline?.querySelectorAll('[data-tick]') ?? [])].map((element) => ({
-        element,
-        panel: document.querySelector(element.getAttribute('href')),
-        rest: 0,
-    }));
-
     let distance = 0;
     let current = 0;
     let last = performance.now();
@@ -62,11 +54,6 @@ export function horizontal(scroller) {
 
         track.style.transform = moved;
 
-        for (const tick of ticks) {
-            tick.rest = restOf(tick.panel);
-            tick.element.style.left = `${distance ? (tick.rest / distance) * 100 : 0}%`;
-        }
-
         // A float sits where it was designed when its panel is the one scrolled to.
         for (const float of floats) {
             float.rest = restOf(float.element.closest('section'));
@@ -87,13 +74,6 @@ export function horizontal(scroller) {
             }
 
             track.style.transform = `translate3d(${-current}px, 0, 0)`;
-
-            if (fill && distance) {
-                fill.style.transform = `scaleX(${current / distance})`;
-
-                const active = ticks.findLast((tick) => tick.rest <= current + 1);
-                ticks.forEach((tick) => tick.element.toggleAttribute('data-active', tick === active));
-            }
 
             if (!reduced.matches) {
                 for (const float of floats) {
@@ -179,6 +159,8 @@ export function horizontal(scroller) {
     wide.addEventListener('change', measure);
     document.fonts.ready.then(measure);
 
+    // A reload starts at the beginning, or at the panel the address names, not wherever the last visit stopped.
+    history.scrollRestoration = 'manual';
     measure();
 
     if (location.hash && document.querySelector(location.hash)) {
