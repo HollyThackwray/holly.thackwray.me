@@ -57,7 +57,7 @@ export function drag() {
         }
 
         element.addEventListener('pointerdown', (event) => {
-            if (event.pointerType === 'touch' || event.button !== 0) {
+            if (event.pointerType === 'touch' || event.button !== 0 || event.target.closest('input, textarea, select, button:not([data-drag])')) {
                 return;
             }
 

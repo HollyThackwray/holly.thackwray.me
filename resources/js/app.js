@@ -1,8 +1,10 @@
 import { dock } from './dock';
 import { drag } from './drag';
+import { guestbook } from './guestbook';
 import { hollsy } from './hollsy';
 import { horizontal } from './horizontal';
 import { light } from './light';
+import { menubar } from './menubar';
 import { reader } from './reader';
 import { ripple } from './ripple';
 import { steward } from './steward';
@@ -22,12 +24,14 @@ document.addEventListener('click', (event) => {
 
 horizontal(document.querySelector('[data-scroller]'));
 light();
+menubar(document.querySelector('[data-menubar]'));
 dock(document.querySelector('[data-dock]'));
 ripple(document.querySelector('[data-ripple]'));
 drag();
 hollsy(document.querySelector('[data-hollsy]'));
 steward(document.querySelector('[data-steward]'));
 windows();
+guestbook(document.querySelector('[data-guestbook]'));
 reader();
 
 // The greeting types itself, then its prompt appears: the desk's own terminal.

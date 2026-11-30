@@ -32,6 +32,8 @@ export const LINES = {
     woke: ["I wasn't asleep.", 'Just resting my eyes.', 'Five more minutes.'],
     steward: ['Boo!', 'Hi Steward!', "He scares easily. He's a rock."],
     folder: (name) => `I built ${name}. Stand on it with me.`,
+    guest: (line, name) => `${name} signed the guestbook: '${line}'`,
+    signed: "Signed! I read every one.",
     dizzy: ['Seeing stars.', 'Which one of you is the real cursor?', 'Like a red-eye to Auckland.', 'I need a minute. Maybe two.'],
     detached: ['Who pulled that?!', 'Structural failure.'],
     dive: ['Cannonball!'],

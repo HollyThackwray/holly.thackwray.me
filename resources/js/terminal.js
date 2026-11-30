@@ -69,7 +69,7 @@ export function shell(element, close = null) {
             box.scrollTop = box.scrollHeight;
         }
 
-        element.style.setProperty('--room', `${element.getBoundingClientRect().bottom - 24}px`);
+        element.style.setProperty('--room', `${element.getBoundingClientRect().bottom - 44}px`);
         element.toggleAttribute('data-overflow', element.scrollHeight > element.clientHeight);
     };
 
@@ -105,6 +105,7 @@ export function shell(element, close = null) {
                 'read            read the open thought one word at a time',
                 'open <project>  e.g. open glance',
                 close ? 'cd ~            close this window' : 'cd <place>      steddle, projects, contact or ~',
+                'subscribe       the feed of new thoughts',
                 'hollsy          ask Hollsy to do something',
                 'clear, whoami and pwd work too.',
             ),
@@ -128,6 +129,10 @@ export function shell(element, close = null) {
         read: () => {
             const start = element.closest('dialog')?.querySelector('[data-reader]');
             start?.checkVisibility() ? start.click() : print('read: open a thought first, e.g. cat high-agency-with-ai.md');
+        },
+        subscribe: () => {
+            print(`${location.origin}/feed`, 'Paste that into any feed reader for new thoughts as they go up.');
+            window.open(`${location.origin}/feed`, '_blank', 'noopener');
         },
         exit: () => (close ? close() : print('There is no leaving. Try cd contact.')),
         clear: () => history.replaceChildren(),

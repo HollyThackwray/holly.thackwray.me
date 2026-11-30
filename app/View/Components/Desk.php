@@ -17,6 +17,9 @@ class Desk extends Component
     /** @var Collection<int, Thought> */
     public Collection $thoughts;
 
+    /** The approved guestbook lines, newest first. @var list<array{name: string, line: string}> */
+    public array $guestbook = [];
+
     /** @var array<string, array{name: string, year?: string, about: list<string>}> */
     public array $projects = [
         'glance' => [
@@ -60,6 +63,9 @@ class Desk extends Component
     public function __construct(ContentParser $parser, public ?string $window = null)
     {
         $this->thoughts = $parser->getThoughts()->take(3);
+
+        preg_match_all('/^- ([^:\n]+): (.+)$/m', (string) @file_get_contents(resource_path('content/guestbook.md')), $entries, PREG_SET_ORDER);
+        $this->guestbook = array_map(fn (array $entry): array => ['name' => trim($entry[1]), 'line' => trim($entry[2])], $entries);
     }
 
     public function render(): View

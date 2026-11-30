@@ -36,7 +36,7 @@
                         </button>
                     </div>
 
-                    <p class="mt-6 text-right font-serif text-xl text-navy" data-float="0.06"><span class="inline-block" data-drag>Founder, builder, Kiwi.</span></p>
+                    <p class="mt-6 text-right font-serif text-xl text-navy" data-float="0.06"><span class="inline-block" data-drag>Founder, builder, kiwi.</span></p>
                 </div>
             </section>
 
@@ -132,7 +132,37 @@
 
                     <p class="mt-5 text-pretty text-muted lg:text-sm lg:leading-relaxed">I don't comment on how any case will turn out, what a case or a claim is worth, Steddle's fees, or live cases beyond what's on the public record.</p>
 
-                    <nav class="mt-12 flex flex-wrap gap-x-6 gap-y-4 text-sm text-muted" data-markdown-skip>
+                    {{-- The guestbook: a line goes to Holly by email, and only the ones she approves show here. Behind config('features.guestbook'). --}}
+                    @if (config('features.guestbook'))
+                    <div class="mt-10">
+                        <h3 class="font-serif text-lg text-navy">Guestbook</h3>
+
+                        @if ($guestbook)
+                            <ul class="mt-3 space-y-1.5 text-sm text-pretty">
+                                @foreach (array_slice($guestbook, 0, 3) as $entry)
+                                    <li data-guest-line="{{ $entry['line'] }}" data-guest-name="{{ $entry['name'] }}">'{{ $entry['line'] }}' <span class="text-muted">{{ $entry['name'] }}</span></li>
+                                @endforeach
+                            </ul>
+                        @else
+                            <p class="mt-3 text-sm text-muted">Nobody's signed it yet. Go on.</p>
+                        @endif
+
+                        <form method="post" action="{{ route('guestbook.sign') }}" class="guestbook mt-4" data-markdown-skip data-guestbook>
+                            @csrf
+                            <label class="absolute -left-[999rem]" aria-hidden="true">Leave this empty <input name="website" tabindex="-1" autocomplete="off"></label>
+                            <label class="sr-only" for="guestbook-line">Your line</label>
+                            <input id="guestbook-line" name="line" maxlength="140" required placeholder="Leave a line" autocomplete="off">
+                            <div class="flex gap-2">
+                                <label class="sr-only" for="guestbook-name">Your name, if you like</label>
+                                <input id="guestbook-name" name="name" maxlength="40" placeholder="Your name (optional)" autocomplete="name" class="min-w-0 flex-1">
+                                <button type="submit">Sign</button>
+                            </div>
+                            <p class="text-xs text-muted" aria-live="polite" data-guestbook-note>{{ session('signed') ? "Thanks. It's with me now." : 'I read every line before it goes up.' }}</p>
+                        </form>
+                    </div>
+                    @endif
+
+                    <nav class="mt-10 flex flex-wrap gap-x-6 gap-y-4 text-sm text-muted" data-markdown-skip>
                         @foreach (config('socials') as $social)
                             <a class="relative transition-colors before:absolute before:-inset-x-2 before:-inset-y-3.5 hover:text-ink" href="{{ $social['url'] }}" rel="me">{{ $social['name'] }}</a>
                         @endforeach
@@ -196,6 +226,20 @@
         </div>
     </div>
 </x-window>
+
+{{-- A macOS menu bar: the h, a Subscribe item for the feed, and the time where Holly is (resources/js/menubar.js keeps it current). --}}
+@php($location = config('seo.location'))
+<header class="menubar fixed inset-x-0 top-0 z-30 hidden lg:flex" data-markdown-skip data-menubar>
+    <a href="#intro" class="menubar-item" aria-label="Holly Thackwray, back to the start"><svg viewBox="0 0 32 32" class="size-3.5" aria-hidden="true"><path fill="currentColor" transform="matrix(0.02021 0 0 -0.02021 2.916 31)" d="M449 1429V144Q449 115 457 102Q466 89 483 83L524 73Q553 61 553 38Q553 0 504 0H122Q98 0 87 10Q75 19 75 36Q75 49 83 58Q91 67 109 73L151 83Q169 89 178 102Q186 115 186 143V1274Q186 1296 179 1306Q172 1316 156 1319L99 1322Q82 1325 75 1333Q68 1341 68 1353Q68 1368 77 1377Q86 1385 109 1394L302 1461Q335 1473 356 1479Q376 1484 393 1484Q421 1484 435 1469Q449 1454 449 1429ZM420 682 380 723 419 758Q540 867 627 913Q714 960 792 960Q912 960 977 881Q1043 801 1058 666L1117 147Q1120 117 1128 103Q1136 88 1155 83L1193 73Q1210 67 1218 58Q1226 49 1226 36Q1226 19 1215 10Q1204 0 1179 0H793Q744 0 744 38Q744 61 773 73L815 83Q835 89 845 103Q855 118 851 147L796 629Q786 718 751 762Q716 807 649 807Q606 807 559 784Q512 761 460 716Z"/></svg></a>
+    <span class="menubar-item font-semibold">Holly Thackwray</span>
+
+    <a href="{{ url('/feed') }}" class="menubar-item ml-auto" target="_blank" title="The Atom feed: paste it into any feed reader">
+        <svg viewBox="0 0 16 16" class="size-3" aria-hidden="true"><circle cx="3" cy="13" r="2" fill="currentColor" /><path d="M1.5 7.5a7 7 0 0 1 7 7M1.5 2a12.5 12.5 0 0 1 12.5 12.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" /></svg>
+        Subscribe
+    </a>
+    <span class="menubar-item text-muted" data-status></span>
+    <time class="menubar-item tabular-nums" data-clock data-zone="{{ $location['timezone'] }}" data-place="{{ $location['place'] }}">{{ now($location['timezone'])->format('D H:i') }} {{ $location['place'] }}</time>
+</header>
 
 {{-- The timeline is a Dock: an app per panel, magnified under the pointer (resources/js/dock.js). --}}
 <nav class="dock fixed bottom-3 left-1/2 z-30 hidden -translate-x-1/2 lg:flex" aria-label="Timeline" data-markdown-skip data-timeline data-dock>

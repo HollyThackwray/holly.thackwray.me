@@ -93,7 +93,9 @@ export function hollsy(element) {
     function chatter() {
         const pool = room ? LINES.window : state === 'swim' ? [...LINES.idle, ...LINES.water] : ground?.target.kind === 'letter' ? [...LINES.idle, ...LINES.letters] : LINES.idle;
 
-        say(chance(0.2) ? `Dutch word of the day: ${pick(LINES.dutch)}` : pick(pool), 4200);
+        const guest = !room && chance(0.15) && pick([...document.querySelectorAll('[data-guest-line]')]);
+
+        say(guest ? LINES.guest(guest.dataset.guestLine, guest.dataset.guestName) : chance(0.2) ? `Dutch word of the day: ${pick(LINES.dutch)}` : pick(pool), 4200);
     }
 
     function collect() {
@@ -932,6 +934,7 @@ export function hollsy(element) {
     });
 
     addEventListener('hollsy', (event) => command(event.detail));
+    addEventListener('guestbook', () => mode === 'auto' && !room && say(LINES.signed, 3000));
 
     addEventListener('keydown', (event) => {
         const key = event.key.length === 1 ? event.key.toLowerCase() : event.key;

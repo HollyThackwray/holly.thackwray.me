@@ -4,6 +4,7 @@ use App\Http\Controllers\AgentFilesController;
 use App\Http\Controllers\ListThoughtsController;
 use App\Http\Controllers\ShowHomeController;
 use App\Http\Controllers\ShowThoughtController;
+use App\Http\Controllers\SignGuestbookController;
 use App\Markdown\MarkdownAnswer;
 use App\Services\ContentParser;
 use App\Support\PageMeta;
@@ -12,6 +13,9 @@ use Illuminate\Support\Facades\Route;
 use Spatie\MarkdownResponse\Middleware\ProvideMarkdownResponse;
 
 Route::feeds();
+
+// Three lines per visitor every ten minutes is plenty for a person and too few for a spammer.
+Route::post('/guestbook', SignGuestbookController::class)->middleware('throttle:3,10')->name('guestbook.sign');
 
 Route::get('/sitemap.xml', [AgentFilesController::class, 'sitemap'])->name('sitemap');
 Route::get('/llms.txt', [AgentFilesController::class, 'llms'])->name('llms');
