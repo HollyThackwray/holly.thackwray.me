@@ -14,6 +14,9 @@ return Application::configure(basePath: dirname(__DIR__))
     ->withMiddleware(function (Middleware $middleware): void {
         // Keeps the Host header out of url(): the canonical link, og:url and the feed.
         $middleware->trustHosts();
+
+        // Behind an https proxy, asset URLs stay https, or the browser blocks them as mixed content.
+        $middleware->trustProxies(at: '*', headers: Request::HEADER_X_FORWARDED_PROTO);
     })
     ->withExceptions(function (Exceptions $exceptions): void {
         $exceptions->shouldRenderJsonWhen(
