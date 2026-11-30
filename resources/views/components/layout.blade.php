@@ -1,16 +1,23 @@
+@props(['horizontal' => false])
+
 <!DOCTYPE html>
 <html lang="en-NZ" class="antialiased">
 <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
 
+    <script>document.documentElement.classList.add('js')</script>
+
     <x-meta />
 
     @fonts
-    @vite(['resources/css/app.css'])
+    @vite(['resources/css/app.css', 'resources/js/app.js'])
 </head>
 
 <body class="min-h-dvh font-sans text-ink">
+    @if ($horizontal)
+        {{ $slot }}
+    @else
     <div class="mx-auto flex min-h-dvh max-w-2xl flex-col px-4 sm:px-6">
         <header class="flex items-baseline justify-between gap-6 pt-10 pb-12 sm:pt-16" data-markdown-skip>
             <a href="{{ route('home') }}" class="relative font-serif text-xl before:absolute before:-inset-3">Holly Thackwray</a>
@@ -41,5 +48,6 @@
             <span>&copy; {{ now()->year }} Holly Thackwray</span>
         </footer>
     </div>
+    @endif
 </body>
 </html>

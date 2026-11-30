@@ -58,8 +58,8 @@ test('the home page answers in markdown without the site chrome', function () {
         ->getContent();
 
     expect($markdown)
-        ->toContain('I build the register of record for collective redress.')
-        ->not->toContain('Read my writing')
+        ->toContain("Justice shouldn't be a luxury product. I'm building Steddle to change that.")
+        ->not->toContain('](#steddle)')
         ->not->toContain('RSS');
 });
 
