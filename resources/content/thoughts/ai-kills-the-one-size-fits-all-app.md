@@ -4,7 +4,7 @@ slug: ai-kills-the-one-size-fits-all-app
 description: 'I built three tools for myself in seven days. Building them was easier than finding apps that fit, and I think that''s where software is going.'
 categories:
   - Founder
-published_at: 2026-11-30
+published_at: 2026-11-13
 meta:
   title: 'AI kills the one-size-fits-all app: software for one person'
   description: 'I built three tools for myself in seven days. Why AI makes software shaped around one person''s process cheaper than bending your work around the average app.'

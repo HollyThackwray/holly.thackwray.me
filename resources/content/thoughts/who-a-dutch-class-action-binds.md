@@ -5,7 +5,7 @@ description: 'Under the WAMCA, Dutch residents are in the class unless they opt 
 categories:
   - Collective redress
   - Building Steddle
-published_at: 2026-11-30
+published_at: 2026-10-02
 meta:
   title: 'Who a Dutch class action binds, and how Steddle counts it'
   description: 'A class action''s first number is usually its biggest. Under the WAMCA only Dutch residents are in by default, so Steddle sizes a Dutch claim on them alone.'

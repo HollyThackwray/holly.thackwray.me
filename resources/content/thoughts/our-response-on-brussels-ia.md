@@ -5,7 +5,7 @@ description: 'A consumer can sue at home alone but loses that right in a class a
 categories:
   - Collective redress
   - Access to justice
-published_at: 2026-11-30
+published_at: 2026-11-29
 meta:
   title: 'Our Brussels Ia response: give class actions a home court'
   description: 'One consumer can sue at home, but consumers together in a class action lose that right. The two changes Steddle asked the European Commission for in Brussels Ia.'

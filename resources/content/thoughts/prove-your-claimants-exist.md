@@ -4,7 +4,7 @@ slug: prove-your-claimants-exist
 description: 'On 11 November an Amsterdam court ordered a claimant foundation to show that its claimants exist, before it hears a word on the merits.'
 categories:
   - Collective redress
-published_at: 2026-11-30
+published_at: 2026-11-29
 meta:
   title: 'Amsterdam court orders a foundation to prove its claimants'
   description: 'In two parallel Dutch class actions, the court wants to know how many people registered, what the foundation records about them and why they fit the class.'

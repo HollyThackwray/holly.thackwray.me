@@ -5,7 +5,7 @@ description: 'Every collective claim gets asked how many people and what each of
 categories:
   - Building Steddle
   - Collective redress
-published_at: 2026-11-30
+published_at: 2026-10-23
 meta:
   title: 'The sizing step: how Steddle counts a collective claim'
   description: 'How many people, and what did each lose? Why Steddle''s engine cites the page behind every count, never guesses a share, and shows a weak input in the total.'
