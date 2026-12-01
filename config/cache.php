@@ -1,5 +1,7 @@
 <?php
 
+use App\Data\Thought;
+use Illuminate\Support\Collection;
 use Illuminate\Support\Str;
 
 return [
@@ -131,6 +133,10 @@ return [
     |
     */
 
-    'serializable_classes' => false,
+    'serializable_classes' => [
+        Collection::class,
+        Thought::class,
+        Carbon\Carbon::class,
+    ],
 
 ];

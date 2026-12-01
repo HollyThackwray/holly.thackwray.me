@@ -100,3 +100,13 @@ test('the feed opens in a browser as a page, through a stylesheet the site serve
     preg_match('/<\?xml-stylesheet href="([^"]+)"/', $feed, $match);
     expect(public_path(ltrim($match[1], '/')))->toBeFile();
 });
+
+test('thoughts still render once they come back from the cache', function () {
+    config(['cache.default' => 'file']);
+    cache()->forget('content.thoughts');
+
+    $this->get('/')->assertOk();
+    $this->get('/')->assertOk()->assertSee('How a case gets found');
+
+    cache()->forget('content.thoughts');
+});
