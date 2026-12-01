@@ -40,8 +40,7 @@ export function menubar(element) {
             }
         });
 
-        menu.addEventListener('click', async (event) => {
-            const copy = event.target.closest('[data-copy]');
+        menu.addEventListener('click', (event) => {
             const approve = event.target.closest('[data-approve]');
             const segment = event.target.closest('[data-show]');
 
@@ -60,13 +59,6 @@ export function menubar(element) {
                 // The demos' buttons: only Holly can say yes.
                 approve.textContent = 'Only Holly can';
                 approve.disabled = true;
-            } else if (copy) {
-                await navigator.clipboard?.writeText(copy.dataset.copy).catch(() => {});
-                copy.textContent = 'Copied';
-                setTimeout(() => {
-                    menu.hidePopover();
-                    copy.textContent = 'Copy feed link';
-                }, 700);
             } else if (event.target.closest('a')) {
                 menu.hidePopover();
             }

@@ -236,9 +236,6 @@
         <p class="menu-heading">Postcards from Holly</p>
         <x-subscribe id="menu-subscribe-email" />
         <hr>
-        <button type="button" class="menu-row" data-copy="{{ url('/feed') }}">Copy feed link</button>
-        <p class="menu-note">New thoughts as they go up. Paste the link into any feed reader.</p>
-        <hr>
         @foreach (config('socials') as $social)
             <a class="menu-row" href="{{ $social['url'] }}" target="_blank" rel="me">Follow on {{ $social['name'] }}</a>
         @endforeach
