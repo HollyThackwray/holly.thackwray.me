@@ -103,10 +103,27 @@ test('the feed opens in a browser as a page, through a stylesheet the site serve
 
 test('thoughts still render once they come back from the cache', function () {
     config(['cache.default' => 'file']);
-    cache()->forget('content.thoughts');
+    cache()->flush();
 
     $this->get('/')->assertOk();
     $this->get('/')->assertOk()->assertSee('How a case gets found');
 
-    cache()->forget('content.thoughts');
+    cache()->flush();
+});
+
+test('a thought changed after it was cached shows its new text', function () {
+    config(['cache.default' => 'array']);
+    $path = storage_path('framework/testing/thoughts');
+    File::copyDirectory(base_path('tests/fixtures/thoughts'), $path);
+    $this->app->instance(ContentParser::class, new ContentParser($path));
+    $file = "{$path}/how-a-case-gets-found.md";
+
+    $this->get('/')->assertSee('How a case gets found');
+
+    File::put($file, str_replace('title: How a case gets found', 'title: How a case gets proven', File::get($file)));
+    touch($file, time() + 60);
+
+    $this->get('/')->assertSee('How a case gets proven')->assertDontSee('How a case gets found');
+
+    File::deleteDirectory($path);
 });

@@ -65,12 +65,23 @@ class ContentParser
         return app(self::class)->getThoughts();
     }
 
-    /** @return Collection<int, Thought> */
+    /**
+     * Cached under the posts' paths and modification times, so a deploy (a new release folder) or an
+     * edit shows at once instead of after the cache expires.
+     *
+     * @return Collection<int, Thought>
+     */
     protected function allThoughts(): Collection
     {
         $parse = fn (): Collection => $this->parse($this->thoughtsPath);
 
-        return app()->environment('local') ? $parse() : Cache::remember('content.thoughts', 3600, $parse);
+        if (app()->environment('local')) {
+            return $parse();
+        }
+
+        $version = md5(implode('|', array_map(fn (string $file): string => $file.File::lastModified($file), File::glob("{$this->thoughtsPath}/*.md"))));
+
+        return Cache::remember("content.thoughts.{$version}", 3600, $parse);
     }
 
     /** @return Collection<int, Thought> */
