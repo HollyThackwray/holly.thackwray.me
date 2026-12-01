@@ -24,10 +24,10 @@
                         @if ($thoughts->isNotEmpty())
                             <ul class="min-h-0 flex-1 overflow-y-auto overscroll-contain px-2.5 pb-4" data-notes-list>
                                 @foreach ($thoughts as $item)
-                                    <li class="[&+li]:before:mx-3 [&+li]:before:block [&+li]:before:border-t [&+li]:before:border-rule">
+                                    <li class="[&+li]:before:mx-3 [&+li]:before:my-1 [&+li]:before:block [&+li]:before:border-t [&+li]:before:border-rule">
                                         <a
                                             href="{{ route('thoughts.show', $item->slug) }}"
-                                            class="block rounded-lg px-3 py-2.5 transition-colors hover:bg-rule/50 md:aria-[current=true]:bg-rule"
+                                            class="block rounded-lg px-3 py-3 transition-colors hover:bg-rule/50 md:aria-[current=true]:bg-rule"
                                             @if ($open && $item->slug === $open->slug) aria-current="true" @endif
                                         >
                                             <span class="block truncate text-[0.9375rem] font-semibold text-ink">{{ $item->title }}</span>
