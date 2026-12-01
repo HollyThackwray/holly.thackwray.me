@@ -43,9 +43,21 @@ export function menubar(element) {
         menu.addEventListener('click', async (event) => {
             const copy = event.target.closest('[data-copy]');
             const approve = event.target.closest('[data-approve]');
+            const segment = event.target.closest('[data-show]');
 
-            // Cue's demo: only Holly can say yes.
-            if (approve) {
+            // A segmented control shows its own list in the tile.
+            if (segment) {
+                const tile = segment.closest('.app-tile');
+
+                for (const button of tile.querySelectorAll('[data-show]')) {
+                    button.setAttribute('aria-pressed', button === segment);
+                }
+
+                for (const item of tile.querySelectorAll('[data-list]')) {
+                    item.hidden = item.dataset.list !== segment.dataset.show;
+                }
+            } else if (approve) {
+                // The demos' buttons: only Holly can say yes.
                 approve.textContent = 'Only Holly can';
                 approve.disabled = true;
             } else if (copy) {
@@ -58,6 +70,25 @@ export function menubar(element) {
             } else if (event.target.closest('a')) {
                 menu.hidePopover();
             }
+        });
+
+        // Glance's demo: whatever you jot down becomes a task in the list you're looking at.
+        menu.addEventListener('submit', (event) => {
+            event.preventDefault();
+            const input = event.target.elements.jot;
+            const tile = event.target.closest('.app-tile');
+            const task = document.createElement('label');
+            const box = document.createElement('input');
+
+            if (!input.value.trim()) {
+                return;
+            }
+
+            box.type = 'checkbox';
+            task.dataset.list = tile.querySelector('[aria-pressed="true"]').dataset.show;
+            task.append(box, ` ${input.value.trim()}`);
+            tile.querySelector('.app-list').append(task);
+            input.value = '';
         });
     }
 }
