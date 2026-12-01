@@ -3,10 +3,10 @@
         <div class="flex items-baseline justify-between gap-4">
             <p class="text-sm text-muted">
                 @if ($thought->publishedAt)
-                    <time datetime="{{ $thought->publishedAt->toDateString() }}">{{ $thought->publishedAt->format('j F Y') }}</time>
+                    <time class="block sm:inline" datetime="{{ $thought->publishedAt->toDateString() }}">{{ $thought->publishedAt->format('j F Y') }}</time>
                 @endif
                 @if ($thought->publishedAt && $thought->categories)
-                    |
+                    <span class="hidden sm:inline">|</span>
                 @endif
                 {{ implode(', ', $thought->categories) }}
             </p>
