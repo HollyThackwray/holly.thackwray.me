@@ -237,8 +237,6 @@
         <x-subscribe id="menu-subscribe-email" />
         <hr>
         <button type="button" class="menu-row" data-copy="{{ url('/feed') }}">Copy feed link</button>
-        {{-- Not a link to /feed itself: Chrome no longer styles a feed, so a browser shows raw XML there. --}}
-        <a class="menu-row" href="https://feedly.com/i/subscription/feed/{{ rawurlencode(url('/feed')) }}" target="_blank">Add to Feedly</a>
         <p class="menu-note">New thoughts as they go up. Paste the link into any feed reader.</p>
         <hr>
         @foreach (config('socials') as $social)
