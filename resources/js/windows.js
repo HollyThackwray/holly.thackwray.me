@@ -54,7 +54,21 @@ export function windows() {
     const away = () => readme.hasAttribute('data-grown') || hide(readme, tab);
     addEventListener('wheel', away, { passive: true });
     addEventListener('touchmove', away, { passive: true });
-    readme.addEventListener('click', (event) => event.target.closest('a, button') || away());
+    let reach;
+    readme.addEventListener('click', (event) => {
+        if (event.target.closest('a, button') || readme.hasAttribute('data-grown')) {
+            return;
+        }
+
+        // A click beside it still lands on what it was aimed at, such as Subscribe or a Dock icon, once the glance is out of the way.
+        const { left, right, top, bottom } = readme.getBoundingClientRect();
+        const outside = event.clientX < left || event.clientX > right || event.clientY < top || event.clientY > bottom;
+        // Found once it's closed: until then the glance is modal and the page under it can't be hit.
+        readme.removeEventListener('close', reach);
+        reach = () => outside && document.elementFromPoint(event.clientX, event.clientY)?.closest('a, button')?.click();
+        readme.addEventListener('close', reach, { once: true });
+        away();
+    });
 
     readme.querySelector('[data-grow]').addEventListener('click', (event) => {
         if (plain(event)) {
