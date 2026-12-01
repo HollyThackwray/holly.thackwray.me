@@ -21,6 +21,9 @@ Route::get('/sitemap.xml', [AgentFilesController::class, 'sitemap'])->name('site
 Route::get('/llms.txt', [AgentFilesController::class, 'llms'])->name('llms');
 Route::get('/llms-full.txt', [AgentFilesController::class, 'llmsFull'])->name('llms.full');
 
+// Retired as a duplicate of the claimant register post.
+Route::permanentRedirect('/thought/prove-your-claimants-exist', '/thought/what-a-court-now-expects-from-a-claimant-register');
+
 // Every page also answers in markdown, at its `.md` address (`/index.md` for home) or to `Accept: text/markdown`.
 Route::middleware(ProvideMarkdownResponse::class)->group(function () {
     Route::get('/', ShowHomeController::class)->name('home');
