@@ -1,0 +1,26 @@
+#!/usr/bin/env bash
+# Gives a fresh orb PHP 8.5, Composer and built assets, so `php artisan test` runs.
+set -euo pipefail
+
+herd="$HOME/.config/herd-lite/bin"
+
+if [ ! -x "$herd/php" ]; then
+  echo "Installing PHP and Composer (php.new)"
+  curl -fsSL --compressed https://php.new/install/linux/8.5 | TERM=xterm bash >/dev/null
+fi
+
+marker="# herd-lite PHP"
+if ! grep -Fqx "$marker" "$HOME/.bash_profile" 2>/dev/null; then
+  printf '\n%s\nexport PATH="%s:$PATH"\nexport PHP_INI_SCAN_DIR="%s"\n' "$marker" "$herd" "$herd" >> "$HOME/.bash_profile"
+fi
+export PATH="$herd:$PATH" PHP_INI_SCAN_DIR="$herd"
+
+echo "Installing dependencies"
+composer install --no-interaction --quiet
+npm ci --silent
+npm run build --silent
+
+if [ ! -f .env ]; then
+  cp -- .env.example .env
+  php artisan key:generate --quiet
+fi
