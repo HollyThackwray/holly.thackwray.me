@@ -180,7 +180,7 @@
     :data-page-window="$window === 'about'"
     :data-markdown-skip="in_array($window, ['thought', 'thoughts'], true)"
 >
-    <div class="min-h-0 flex-1 overflow-y-auto overscroll-contain">
+    <div class="min-h-0 flex-1 overflow-y-auto overscroll-contain" data-progress>
         <div class="px-6 pt-5 pb-7 group-data-grown:pt-8 group-data-grown:pb-14 sm:group-data-grown:px-12" data-terminal>
             <p class="font-mono text-xs text-muted group-data-grown:hidden" data-markdown-skip>README.md</p>
             <p class="prompt hidden group-data-grown:block" data-markdown-skip><x-prompt /><span data-command>cat README.md</span></p>

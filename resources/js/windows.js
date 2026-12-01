@@ -38,6 +38,14 @@ export function windows() {
     document.querySelectorAll('dialog.window').forEach(wire);
     keys();
 
+    // A reading pane's progress, shown as the line under its window's title bar. Scroll doesn't bubble, so it's caught on the way down, which covers windows fetched later too.
+    document.addEventListener('scroll', ({ target }) => {
+        if (target instanceof Element && target.hasAttribute('data-progress')) {
+            const room = target.scrollHeight - target.clientHeight;
+            target.closest('dialog').querySelector('[data-progress-bar]').style.setProperty('--progress', room > 0 ? target.scrollTop / room : 0);
+        }
+    }, { capture: true, passive: true });
+
     for (const folder of document.querySelectorAll('[data-window]')) {
         folder.addEventListener('click', () => show(document.getElementById(`window-${folder.dataset.window}`), folder));
     }

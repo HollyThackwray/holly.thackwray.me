@@ -10,7 +10,7 @@
             shell
             data-page-window
         >
-            <div class="min-h-0 flex-1 overflow-y-auto overscroll-contain">
+            <div class="min-h-0 flex-1 overflow-y-auto overscroll-contain" data-progress>
                 <div class="px-6 pt-6 pb-14 sm:px-12 sm:pt-8" data-terminal>
                     <p class="prompt mb-8" data-markdown-skip><x-prompt /><span data-command>cat thoughts/{{ $thought->slug }}.md</span></p>
 

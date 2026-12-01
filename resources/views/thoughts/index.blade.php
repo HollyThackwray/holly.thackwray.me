@@ -47,7 +47,7 @@
                     </div>
                 </div>
 
-                <div class="hidden min-h-0 overflow-y-auto overscroll-contain md:block" data-notes-pane data-terminal data-markdown-skip>
+                <div class="hidden min-h-0 overflow-y-auto overscroll-contain md:block" data-progress data-notes-pane data-terminal data-markdown-skip>
                     @if ($open)
                         <div class="mx-auto max-w-[40rem] px-12 pt-6 pb-14">
                             <p class="prompt mb-8"><x-prompt /><span data-command>cat thoughts/{{ $open->slug }}.md</span></p>

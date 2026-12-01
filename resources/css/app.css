@@ -49,19 +49,23 @@
         background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='g'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23g)'/%3E%3C/svg%3E");
     }
 
-    /* The horizontal home: no vertical bounce at the ends and no vertical scrollbar; the timeline shows where you are. */
+    /* No scrollbars anywhere: the page, the windows and the panels all still scroll. */
+    * {
+        scrollbar-width: none;
+    }
+
+    ::-webkit-scrollbar {
+        display: none;
+    }
+
+    /* The horizontal home: no vertical bounce at the ends; the timeline shows where you are. */
     @media (min-width: 64rem) {
         html:has([data-scroller]) {
             overscroll-behavior-x: none;
-            scrollbar-width: none;
 
             /* WebKit stops wheel scrolling altogether under a root with no vertical overscroll, so Safari keeps the bounce; only WebKit has hanging-punctuation. */
             @supports not (hanging-punctuation: first) {
                 overscroll-behavior-y: none;
-            }
-
-            &::-webkit-scrollbar {
-                display: none;
             }
         }
     }
@@ -121,6 +125,18 @@
             scale: 1;
             transition: opacity 150ms ease;
         }
+    }
+
+    /* How far down a long read is, in place of the scrollbar: a hairline along the title bar's bottom edge, set by windows.js. */
+    .window-progress {
+        position: absolute;
+        inset-inline: 0;
+        bottom: -1px;
+        height: 1px;
+        background: var(--color-navy);
+        transform: scaleX(var(--progress, 0));
+        transform-origin: left;
+        pointer-events: none;
     }
 
     /* A photo leans toward the pointer: the same 1.02 it lifts to when grabbed, so a grab doesn't jump. */
@@ -1101,7 +1117,6 @@
         max-height: calc(100dvh - 2.75rem);
         overflow: auto;
         overscroll-behavior: contain;
-        scrollbar-width: none;
         padding: 0.625rem;
         border-radius: 1.75rem;
         background: var(--glass);

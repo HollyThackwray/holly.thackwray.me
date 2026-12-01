@@ -6,7 +6,8 @@
     yellow light minimise it into the Dock and the green one zoom it (resources/js/windows.js).
 --}}
 <dialog id="{{ $id }}" {{ $attributes->class('window') }} @if ($open) open @endif>
-    <div class="flex shrink-0 items-center border-b border-rule px-4 py-3" data-markdown-skip>
+    <div class="relative flex shrink-0 items-center border-b border-rule px-4 py-3" data-markdown-skip>
+        <span class="window-progress" aria-hidden="true" data-progress-bar></span>
         <div class="lights">
             @if ($close)
                 <a href="{{ $close }}" class="light bg-[#ff5f57]" aria-label="Close" data-close><svg viewBox="0 0 8 8" aria-hidden="true"><path d="M2 2l4 4M6 2 2 6" /></svg></a>
