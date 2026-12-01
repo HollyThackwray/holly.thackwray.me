@@ -2,18 +2,25 @@
 
 {{--
     A macOS window. Rendered open, it's the page itself and reads without JavaScript: the close
-    dot is then a link home, which the script turns back into a close.
+    dot is then a link home, which the script turns back into a close. The script also makes the
+    yellow light minimise it into the Dock and the green one zoom it (resources/js/windows.js).
 --}}
 <dialog id="{{ $id }}" {{ $attributes->class('window') }} @if ($open) open @endif>
-    <div class="flex shrink-0 items-center gap-2 border-b border-rule px-4 py-3" data-markdown-skip>
-        @if ($close)
-            <a href="{{ $close }}" class="relative size-3 rounded-full bg-[#ff5f57] before:absolute before:-inset-4" aria-label="Close" data-close></a>
-        @else
-            <button type="button" class="relative size-3 rounded-full bg-[#ff5f57] before:absolute before:-inset-4" aria-label="Close" data-close></button>
-        @endif
-        <span class="size-3 rounded-full bg-[#febc2e]"></span>
-        <span class="size-3 rounded-full bg-[#28c840]"></span>
-        <span class="ml-3 truncate font-mono text-xs text-muted">{{ $path }}</span>
+    <div class="flex shrink-0 items-center border-b border-rule px-4 py-3" data-markdown-skip>
+        <div class="lights">
+            @if ($close)
+                <a href="{{ $close }}" class="light bg-[#ff5f57]" aria-label="Close" data-close><svg viewBox="0 0 8 8" aria-hidden="true"><path d="M2 2l4 4M6 2 2 6" /></svg></a>
+            @else
+                <button type="button" class="light bg-[#ff5f57]" aria-label="Close" data-close><svg viewBox="0 0 8 8" aria-hidden="true"><path d="M2 2l4 4M6 2 2 6" /></svg></button>
+            @endif
+            <button type="button" class="light bg-[#febc2e]" aria-label="Minimise" data-minimise>
+                <svg viewBox="0 0 8 8" aria-hidden="true"><path d="M1.5 4h5" /></svg>
+            </button>
+            <button type="button" class="light bg-[#28c840]" aria-label="Zoom" data-zoom>
+                <svg viewBox="0 0 8 8" aria-hidden="true"><path d="M4 1.5v5M1.5 4h5" /></svg>
+            </button>
+        </div>
+        <span class="ml-5 truncate font-mono text-xs text-muted">{{ $path }}</span>
     </div>
 
     {{ $slot }}

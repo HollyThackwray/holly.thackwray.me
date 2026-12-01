@@ -79,10 +79,16 @@
 }
 
 @layer components {
-    /* A project folder's window: opens from the folder that was clicked, closes faster than it opens. */
+    /*
+     * A project folder's window: opens from the folder that was clicked, closes faster than it opens.
+     * The green light sets --zoom, which grows the window text and all; every size capped by the
+     * viewport is divided by it, because zoom multiplies those too.
+     */
     .window {
+        zoom: var(--zoom, 1);
         margin: auto;
-        width: min(28rem, calc(100vw - 2rem));
+        width: min(28rem, calc((100vw - 2rem) / var(--zoom, 1)));
+        max-height: calc((100dvh - 2rem) / var(--zoom, 1));
         border-radius: 0.75rem;
         background: var(--color-paper);
         color: var(--color-ink);
@@ -153,9 +159,9 @@
      */
     .window-page,
     .window[data-grown] {
-        width: min(40rem, calc(100vw - 2rem));
+        width: min(40rem, calc((100vw - 2rem) / var(--zoom, 1)));
         max-width: none;
-        height: min(60rem, calc(100dvh - 3rem));
+        height: min(60rem, calc((100dvh - 3rem) / var(--zoom, 1)));
         max-height: none;
 
         &[open] {
@@ -189,8 +195,8 @@
     }
 
     .window-notes {
-        width: min(66rem, calc(100vw - 2rem));
-        height: min(46rem, calc(100dvh - 3rem));
+        width: min(66rem, calc((100vw - 2rem) / var(--zoom, 1)));
+        height: min(46rem, calc((100dvh - 3rem) / var(--zoom, 1)));
     }
 
     /* On a phone a page window is a full-screen sheet that slides up from the bottom. */
@@ -198,7 +204,7 @@
         .window-page,
         .window[data-grown] {
             width: 100%;
-            height: 100dvh;
+            height: calc(100dvh / var(--zoom, 1));
             margin: 0;
             border-radius: 0;
         }
@@ -216,6 +222,65 @@
                 translate: 0 100%;
             }
         }
+    }
+
+    /* Minimised, a window shrinks into its spot in the Dock, and grows back out of it. */
+    .window[data-minimising][data-closing] {
+        opacity: 0;
+        scale: 0.04;
+        transition: opacity 380ms ease-in, scale 380ms cubic-bezier(0.55, 0, 1, 0.45), display 380ms allow-discrete, overlay 380ms allow-discrete;
+    }
+
+    .window[data-from-dock] {
+        @starting-style {
+            opacity: 0;
+            scale: 0.04;
+        }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+        .window[data-minimising][data-closing],
+        .window[data-from-dock] {
+            scale: 1;
+            transition: opacity 150ms ease;
+        }
+    }
+
+    /* The traffic lights: their glyphs show while the pointer is over any of them, as on a Mac. */
+    .lights {
+        display: flex;
+        gap: 0.5rem;
+    }
+
+    .light {
+        position: relative;
+        display: grid;
+        place-items: center;
+        width: 0.75rem;
+        height: 0.75rem;
+        border-radius: 9999px;
+        color: rgb(0 0 0 / 0.55);
+        cursor: default;
+
+        &::before {
+            content: '';
+            position: absolute;
+            inset: -1rem -0.25rem;
+        }
+
+        & svg {
+            width: 0.5rem;
+            fill: none;
+            stroke: currentColor;
+            stroke-width: 1.3;
+            stroke-linecap: round;
+            opacity: 0;
+        }
+    }
+
+    .lights:hover .light svg,
+    .light:focus-visible svg {
+        opacity: 1;
     }
 
     /* Already open as the page it was loaded at: no opening to play. */
@@ -1400,6 +1465,45 @@
 
     .dock-item:is(:hover, :focus-visible) .dock-label {
         opacity: 1;
+    }
+
+    /* A minimised window waits in the Dock past a divider, as a small window of its own. */
+    .dock-item:not(.dock-minimised) + .dock-minimised {
+        margin-left: 1.0625rem;
+
+        &::after {
+            content: '';
+            position: absolute;
+            top: 0.25rem;
+            bottom: 0.25rem;
+            left: -0.8125rem;
+            border-left: 1px solid var(--color-rule);
+        }
+    }
+
+    .dock-minimised .dock-icon {
+        display: flex;
+        flex-direction: column;
+        gap: 0.1875rem;
+        padding: 0.3125rem 0.25rem;
+        border-radius: 0.25rem;
+        background: var(--color-paper);
+        box-shadow: 0 0 0 1px var(--color-rule), 0 2px 4px rgb(0 0 0 / 0.15);
+        overflow: hidden;
+
+        &::before {
+            content: '';
+            height: 0.1875rem;
+            background: radial-gradient(circle, #ff5f57 0.09rem, transparent 0.1rem) 0 50% / 0.25rem 100% no-repeat, radial-gradient(circle, #febc2e 0.09rem, transparent 0.1rem) 0.25rem 50% / 0.25rem 100% no-repeat, radial-gradient(circle, #28c840 0.09rem, transparent 0.1rem) 0.5rem 50% / 0.25rem 100% no-repeat;
+        }
+
+        & span {
+            font-family: var(--font-serif);
+            font-size: 0.3125rem;
+            line-height: 1.15;
+            color: var(--color-navy);
+            overflow-wrap: anywhere;
+        }
     }
 
 }

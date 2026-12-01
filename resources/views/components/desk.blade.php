@@ -78,14 +78,7 @@
                 </div>
 
                 @foreach ($projects as $slug => $project)
-                    <dialog id="window-{{ $slug }}" class="window" aria-labelledby="window-{{ $slug }}-title">
-                        <div class="flex items-center gap-2 border-b border-rule px-4 py-3" data-markdown-skip>
-                            <button type="button" class="relative size-3 rounded-full bg-[#ff5f57] before:absolute before:-inset-4" aria-label="Close" data-close></button>
-                            <span class="size-3 rounded-full bg-[#febc2e]"></span>
-                            <span class="size-3 rounded-full bg-[#28c840]"></span>
-                            <span class="ml-3 truncate font-mono text-xs text-muted">~/projects/{{ $slug }}</span>
-                        </div>
-
+                    <x-window id="window-{{ $slug }}" path="~/projects/{{ $slug }}" aria-labelledby="window-{{ $slug }}-title">
                         <div class="px-6 pt-5 pb-7">
                             <p class="font-mono text-xs text-muted" data-markdown-skip>README.md</p>
                             <h3 id="window-{{ $slug }}-title" class="mt-3 font-serif text-2xl text-navy outline-none" tabindex="-1" autofocus>{{ $project['name'] }}@isset($project['year'])<span class="ml-2 font-sans text-sm text-muted tabular-nums">{{ $project['year'] }}</span>@endisset</h3>
@@ -95,7 +88,7 @@
                                 @endforeach
                             </div>
                         </div>
-                    </dialog>
+                    </x-window>
                 @endforeach
             </section>
 
@@ -255,7 +248,7 @@
     <span class="dock-bar" aria-hidden="true" data-dock-bar></span>
 
     @foreach (['intro' => 'Hello', 'steddle' => 'Steddle', 'projects' => 'Projects', 'thoughts' => 'Thoughts', 'contact' => 'Contact'] as $id => $label)
-        <a href="#{{ $id }}" class="dock-item" aria-label="{{ $label }}" data-tick>
+        <a href="#{{ $id }}" class="dock-item" aria-label="{{ $label }}">
             <span class="dock-label" aria-hidden="true">{{ $label }}</span>
             <span class="dock-icon">
                 @switch($id)

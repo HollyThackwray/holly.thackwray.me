@@ -11,9 +11,16 @@ const PAGE = /^\/(thought\/[^/]+|thoughts)$/;
  */
 const pages = [];
 
+/** Windows minimised into the Dock: each one's spot there and, for a page window, its page and where it grew from. */
+const minimised = new Map();
+
+const ZOOM_STEP = 0.15;
+const ZOOM_MOST = 1.6;
+
 let deskTitle = document.title;
 let readme = null;
 let tab = null;
+let dock = null;
 
 /**
  * Every window on the desk is a <dialog class="window">. A [data-window] folder opens its window,
@@ -26,6 +33,7 @@ export function windows() {
     deskTitle = document.querySelector('[data-desk-title]')?.dataset.deskTitle ?? document.title;
     readme = document.getElementById('window-about');
     tab = document.querySelector('[data-window="about"]');
+    dock = document.querySelector('[data-dock]');
 
     document.querySelectorAll('dialog.window').forEach(wire);
     keys();
@@ -38,7 +46,7 @@ export function windows() {
     const away = () => readme.hasAttribute('data-grown') || hide(readme, tab);
     addEventListener('wheel', away, { passive: true });
     addEventListener('touchmove', away, { passive: true });
-    readme.addEventListener('click', (event) => event.target.closest('a') || away());
+    readme.addEventListener('click', (event) => event.target.closest('a, button') || away());
 
     readme.querySelector('[data-grow]').addEventListener('click', (event) => {
         if (plain(event)) {
@@ -106,6 +114,9 @@ function wire(dialog) {
         dismiss(dialog);
     });
 
+    dialog.querySelector('[data-minimise]').addEventListener('click', () => minimise(dialog));
+    dialog.querySelector('[data-zoom]').addEventListener('click', () => zoom(dialog));
+
     dialog.addEventListener('cancel', (event) => {
         event.preventDefault();
         dismiss(dialog);
@@ -140,11 +151,28 @@ function aim(dialog, origin) {
     dialog.style.transformOrigin = `${from.left + from.width / 2 - left}px ${from.top + from.height / 2 - top}px`;
 }
 
-function show(dialog, origin) {
+/** Opens a window out of an element; a minimised one leaves the Dock, and a page window takes its address back. */
+function show(dialog, origin, push = true) {
+    const parked = minimised.get(dialog);
+
+    minimised.delete(dialog);
     dialog.removeAttribute('data-closing');
+    dialog.removeAttribute('data-minimising');
+    dialog.toggleAttribute('data-from-dock', Boolean(parked) && origin === parked.item);
     dialog.showModal();
     aim(dialog, origin);
     commands(dialog);
+    parked?.item.remove();
+
+    if (parked?.page) {
+        Object.assign(parked.page, { origin: parked.origin, pushed: true });
+        pages.push(parked.page);
+        document.title = parked.page.title;
+
+        if (push) {
+            history.pushState(null, '', parked.page.path);
+        }
+    }
 }
 
 function hide(dialog, origin, done) {
@@ -188,7 +216,67 @@ function shrink(page) {
     pages.splice(pages.indexOf(page), 1);
     document.title = pages.at(-1)?.title ?? deskTitle;
 
-    hide(page.dialog, page.origin, () => (page.dialog === readme ? readme.removeAttribute('data-grown') : page.dialog.remove()));
+    hide(page.dialog, page.origin, () => minimised.has(page.dialog) || (page.dialog === readme ? readme.removeAttribute('data-grown') : page.dialog.remove()));
+}
+
+/**
+ * The yellow light minimises a window into the Dock, where it waits as a small window of its own
+ * until it, or the folder or link that opens it, is clicked. A page window gives up its address
+ * meanwhile. Without the Dock in sight, as on a phone, it closes instead.
+ */
+function minimise(dialog) {
+    const page = pages.findLast((open) => open.dialog === dialog);
+
+    if (!dock?.checkVisibility() || (page && page !== pages.at(-1))) {
+        return dismiss(dialog);
+    }
+
+    const item = park(dialog);
+    minimised.set(dialog, { item, page, origin: page?.origin });
+    dialog.setAttribute('data-minimising', '');
+
+    if (page) {
+        page.origin = item;
+        dismiss(dialog);
+    } else {
+        hide(dialog, item);
+    }
+}
+
+/** A minimised window's spot in the Dock: a small window with its title on it, labelled with its path. */
+function park(dialog) {
+    const item = document.createElement('button');
+    const path = dialog.querySelector('.lights + span').textContent.trim();
+
+    item.type = 'button';
+    item.className = 'dock-item dock-minimised';
+    item.setAttribute('aria-label', `Restore ${path}`);
+    item.innerHTML = '<span class="dock-label" aria-hidden="true"></span><span class="dock-icon" aria-hidden="true"><span></span></span>';
+    item.querySelector('.dock-label').textContent = path;
+    item.querySelector('.dock-icon span').textContent = document.getElementById(dialog.getAttribute('aria-labelledby'))?.firstChild?.textContent.trim() ?? '';
+    item.addEventListener('click', () => show(dialog, item));
+    dock.append(item);
+
+    return item;
+}
+
+/**
+ * The green light makes a window a step bigger, text and all, up to as big as it goes; the click
+ * after that puts it back. Hollsy has something to say about it either way.
+ */
+function zoom(dialog) {
+    const level = Number(dialog.style.getPropertyValue('--zoom')) || 1;
+    const grown = Math.round((level + ZOOM_STEP) * 100) / 100;
+    const next = grown > ZOOM_MOST ? 1 : grown;
+
+    dialog.style.setProperty('--zoom', String(next));
+
+    if (!reduced.matches) {
+        dialog.style.transformOrigin = '';
+        dialog.animate({ scale: [level / next, 1] }, { duration: 320, easing: 'cubic-bezier(0.22, 1, 0.36, 1)' });
+    }
+
+    dispatchEvent(new CustomEvent('zoom', { detail: { reset: next === 1 } }));
 }
 
 async function fetchPage(path) {
@@ -206,6 +294,12 @@ let opening = false;
 async function open(path, origin, push = true) {
     if (opening || pages.some((page) => page.path === path)) {
         return;
+    }
+
+    const parked = [...minimised.keys()].find((dialog) => minimised.get(dialog).page?.path === path);
+
+    if (parked) {
+        return show(parked, origin, push);
     }
 
     opening = true;
@@ -236,6 +330,10 @@ async function open(path, origin, push = true) {
 /** The README grows in place into the About page, opening first when it isn't. */
 function grow(push = true) {
     const title = readme.dataset.pageTitle;
+
+    if (minimised.get(readme)?.page) {
+        return show(readme, tab, push);
+    }
 
     if (!readme.open) {
         readme.setAttribute('data-grown', '');

@@ -968,6 +968,7 @@ export function hollsy(element) {
 
     addEventListener('hollsy', (event) => command(event.detail));
     addEventListener('guestbook', () => mode === 'auto' && !room && say(LINES.signed, 3000));
+    addEventListener('zoom', (event) => say(pick(event.detail.reset ? LINES.zoom.back : LINES.zoom.bigger), 2800));
 
     addEventListener('keydown', (event) => {
         const key = event.key.length === 1 ? event.key.toLowerCase() : event.key;

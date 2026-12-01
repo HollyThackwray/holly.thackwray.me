@@ -38,6 +38,10 @@ export const LINES = {
     dizzy: ['Seeing stars.', 'Which one of you is the real cursor?', 'Like a red-eye to Auckland.', 'I need a minute. Maybe two.'],
     detached: ['Who pulled that?!', 'Structural failure.'],
     dive: ['Cannonball!'],
+    zoom: {
+        bigger: ['Forgot your glasses?', 'Squinting is free, you know.', 'Bigger text, same fine print.', "Reading the fine print? You'd make a good lawyer.", "I'm 16 pixels tall. Don't talk to me about eyesight.", 'Lean in. Closer. Not that close.'],
+        back: ["That's as big as it gets. Back to normal. Book an eye test.", 'Back to normal size. Your optometrist will be pleased.'],
+    },
     drive: {
         on: "You're driving. A and D to walk, space to jump twice, S to dive, F to fish, Esc to stop.",
         off: "Thanks. I'll take it from here.",

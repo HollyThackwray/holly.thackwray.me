@@ -2,28 +2,27 @@ const reduced = matchMedia('(prefers-reduced-motion: reduce)');
 
 /**
  * The timeline as a macOS Dock: icons swell under the pointer and push their neighbours
- * aside, and the bar grows with them.
+ * aside, and the bar grows with them. Minimised windows join and leave it (windows.js).
  */
 export function dock(element) {
     if (!element) {
         return;
     }
 
-    const items = [...element.querySelectorAll('[data-tick]')];
     const MAX = 1.7;
     const REACH = 110;
+    const scaleOf = new WeakMap();
     let pointer = null;
-    let scales = items.map(() => 1);
     let running = false;
 
     function frame() {
+        const items = [...element.querySelectorAll('.dock-item')];
         const size = items[0].offsetWidth;
-        const gap = parseFloat(getComputedStyle(element).columnGap) || 0;
-        const left = items[0].offsetLeft;
         let settled = true;
 
-        scales = scales.map((scale, i) => {
-            const centre = left + i * (size + gap) + size / 2;
+        const scales = items.map((item) => {
+            const scale = scaleOf.get(item) ?? 1;
+            const centre = item.offsetLeft + size / 2;
             const distance = pointer === null ? Infinity : Math.abs(pointer - centre);
             const target = distance < REACH ? 1 + (MAX - 1) * Math.cos((distance / REACH) * (Math.PI / 2)) ** 2 : 1;
             const next = scale + (target - scale) * 0.25;
@@ -43,6 +42,7 @@ export function dock(element) {
         let before = 0;
 
         items.forEach((item, i) => {
+            scaleOf.set(item, scales[i]);
             item.style.setProperty('--s', scales[i].toFixed(3));
             item.style.setProperty('--x', `${(before + extra[i] / 2 - total / 2).toFixed(2)}px`);
             before += extra[i];
