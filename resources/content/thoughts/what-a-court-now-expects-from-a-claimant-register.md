@@ -26,7 +26,7 @@ It isn't the first order of its kind. In April the same court ordered foundation
 
 Read the three questions as a spec. To answer them, a register needs to hold, for each person, who they are and when they registered. It needs the facts that put them in the class, such as where they live, what they bought or used and when, matched to the words of the class definition. And it needs what backs those facts, and who checked them.
 
-It also needs a count someone outside the foundation can reproduce. A spreadsheet of sign-ups gives you a number. It can't tell a court why each row belongs in it.
+It also needs a count someone outside the foundation can reproduce. The court asks for the number on the day the deed is filed, so the register has to show who was in it that day, and why each of them was counted.
 
 That's the problem we're drafting VCRS for. The Verified Claimant Register Standard is an open standard under CC BY 4.0. It sets out how a claimant register shows who stands behind a collective action, record by record, with a count an independent auditor checks. Steddle builds and runs claimant registers, so we have an interest in it, and every version says so. It's at [vcrs.org](https://vcrs.org), now at 0.2.0-beta.1. If you run a register, fund claims or defend them, tell me where it falls short.
 
