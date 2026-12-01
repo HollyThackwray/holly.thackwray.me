@@ -54,7 +54,7 @@
 
                     <div class="mt-7 space-y-5 text-pretty text-navy lg:text-[0.9375rem] lg:leading-relaxed">
                         <p>When a company wrongs thousands of people, most of them absorb the loss, because suing costs more than they lost.</p>
-                        <p>I'm co-founder and CEO of <a class="link" href="https://steddle.com">Steddle</a>, the infrastructure that finds those cases early and builds the evidence the investors who pay for lawsuits need to back them.</p>
+                        <p>I'm co-founder and CEO of <a class="link" href="https://steddle.com"><em>Steddle</em></a>, the infrastructure that <em>finds those cases early</em> and builds the evidence the investors who pay for lawsuits need to back them.</p>
                     </div>
                 </div>
             </section>
@@ -84,7 +84,7 @@
                             <h3 id="window-{{ $slug }}-title" class="mt-3 font-serif text-2xl text-navy outline-none" tabindex="-1" autofocus>{{ $project['name'] }}@isset($project['year'])<span class="ml-2 font-sans text-sm text-muted tabular-nums">{{ $project['year'] }}</span>@endisset</h3>
                             <div class="mt-4 space-y-3 text-[0.9375rem] leading-relaxed text-pretty text-navy">
                                 @foreach ($project['about'] as $paragraph)
-                                    <p>{{ $paragraph }}</p>
+                                    <p>{!! $paragraph !!}</p>
                                 @endforeach
                             </div>
                         </div>
@@ -187,30 +187,30 @@
             <h2 id="window-about-title" class="mt-3 group-data-grown:mt-6 font-serif text-2xl text-navy outline-none group-data-grown:text-4xl group-data-grown:leading-[1.05] group-data-grown:tracking-[-0.01em]" tabindex="-1" autofocus>About me</h2>
 
             <div class="mt-4 space-y-3 text-[0.9375rem] leading-relaxed text-pretty text-navy group-data-grown:hidden" @if ($window === 'about') data-markdown-skip @endif>
-                <p>I'm co-founder and CEO of <a class="link" href="https://steddle.com">Steddle</a>. It brings down the cost of justice for mass harm by doing the slow, expensive work before a case reaches court.</p>
-                <p>I've been making games since I was 15. One, Bug-Scape!, hit the top 20 of its App Store category in 2020, then dropped off as fast. These days I build little tools for everyday life. In Glance I jot down whatever's on my mind, and AI turns it into tasks, drafts my email replies and follow-ups, preps me for meetings and teaches me a Dutch word a day.</p>
-                <p>I'm finishing a Law and Finance conjoint degree at the University of Auckland. Steddle is where the code, the law and the money meet.</p>
+                <p>I'm co-founder and CEO of <a class="link" href="https://steddle.com"><em>Steddle</em></a>. It brings down the cost of justice for mass harm by doing the slow, expensive work before a case reaches court.</p>
+                <p>I've been making games since I was 15. One, <em>Bug-Scape!</em>, hit the top 20 of its App Store category in 2020, then dropped off as fast. These days I build little tools for everyday life. In <em>Glance</em> I jot down whatever's on my mind, and AI turns it into tasks, drafts my email replies and follow-ups, preps me for meetings and teaches me a Dutch word a day.</p>
+                <p>I'm finishing a Law and Finance conjoint degree at the University of Auckland. Steddle is where <em>the code, the law and the money</em> meet.</p>
                 <p data-markdown-skip><a class="link text-sm text-muted" href="{{ route('about') }}" data-grow>More about me</a></p>
             </div>
 
             <div class="hidden text-navy group-data-grown:block" @unless ($window === 'about') data-markdown-skip @endunless>
                 <div data-output>
-                    <p class="mt-6 text-lg text-muted text-pretty">I'm co-founder and CEO of <a class="link text-ink" href="https://steddle.com">Steddle</a>, a Dutch company building the infrastructure for collective redress.</p>
+                    <p class="mt-6 text-lg text-muted text-pretty">I'm co-founder and CEO of <a class="link text-ink" href="https://steddle.com"><em>Steddle</em></a>, a Dutch company building the infrastructure for collective redress.</p>
 
                     <div class="prose mt-8 border-t border-rule pt-8">
-                        <p>Steddle works on the part of a class action that happens before any court sees it: finding harm that hits many people the same way, and proving it to the standard the investors who pay for lawsuits need. Its cases are European and Australasian.</p>
+                        <p>Steddle works on the part of a class action that happens <em>before any court sees it</em>: finding harm that hits many people the same way, and proving it to the standard the investors who pay for lawsuits need. Its cases are European and Australasian.</p>
 
-                        <p>I built Righted in September 2025 to make class actions cheaper and justice easier to reach. Market research led me to Mischa Sigtermans, who had hit the same problem from another angle. We merged our work into Steddle, where Mischa is CPO.</p>
+                        <p>I built <em>Righted</em> in September 2025 to make class actions cheaper and justice easier to reach. Market research led me to <em>Mischa Sigtermans</em>, who had hit the same problem from another angle. We merged our work into Steddle, where Mischa is CPO.</p>
 
                         <blockquote>
                             <p>Redress is a finding and proving problem before it's a legal one.</p>
                         </blockquote>
 
-                        <p>I also lead <a href="https://vcrs.org">VCRS</a>, the Verified Claimant Register Standard, an open standard for proving who stands behind a claim.</p>
+                        <p>I also lead <a href="https://vcrs.org"><em>VCRS</em></a>, the Verified Claimant Register Standard, an open standard for proving who stands behind a claim.</p>
 
                         <h2>Before Steddle</h2>
 
-                        <p>I started building websites for clients at 15 and taught myself to code. In 2020 I shipped Bug-Scape!, a lockdown game that reached the top 20 of its App Store category within weeks. In 2021 I started Gympact, a fitness app that connects you to your gym, your trainers and your friends, then spent nine months perfecting it when I should have been putting it in front of people.</p>
+                        <p>I started building websites for clients at 15 and taught myself to code. In 2020 I shipped <em>Bug-Scape!</em>, a lockdown game that reached the top 20 of its App Store category within weeks. In 2021 I started <em>Gympact</em>, a fitness app that connects you to your gym, your trainers and your friends, then spent nine months perfecting it when I should have been putting it in front of people.</p>
 
                         <p>I'm finishing a Law and Finance conjoint degree at the University of Auckland and moving to the Netherlands to run Steddle full-time.</p>
                     </div>

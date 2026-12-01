@@ -73,6 +73,14 @@
     ::selection {
         background: color-mix(in srgb, var(--color-accent) 25%, transparent);
     }
+
+    /* A name or key idea in running text is set in Fraunces italic, a touch larger to match Inter's x-height. */
+    :where(p, li) em {
+        font-family: var(--font-serif);
+        font-size: 1.08em;
+        line-height: 1;
+        letter-spacing: 0.005em;
+    }
 }
 
 @utility link {
