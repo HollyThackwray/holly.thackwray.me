@@ -30,7 +30,7 @@ Building wasn't new to her. In her late teens and early twenties she ran a facto
 
 ![Me as a young girl wearing a race medal, held up by two of my sisters](/images/family-sisters.jpg)
 
-*Micki* bred ragdoll kittens at about 16. She built the website herself and turned the kittens into a premium product with a waitlist. Later she shot the video and photography for Mum's agency.
+*Micki* bred ragdoll kittens at 14. She built the website herself and turned the kittens into a premium product with a waitlist. Later she shot the video and photography for Mum's agency.
 
 *Bridget* built websites for small businesses straight out of school and used the money to travel for years. At 22 she got investment for an online second-hand clothing platform. Then she and her partner Topher Richwhite spent three years on Expedition Earth: 90 countries, seven continents, around 300.000 followers.
 
