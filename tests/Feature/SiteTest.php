@@ -16,6 +16,14 @@ test('the home page lists published thoughts and leaves scheduled ones out', fun
         ->assertDontSee('Not yet');
 });
 
+test('the newsletter signup posts the address straight to Buttondown', function () {
+    $this->get('/')
+        ->assertOk()
+        ->assertSee('action="https://buttondown.com/api/emails/embed-subscribe/thackwray"', false)
+        ->assertSee('name="email"', false)
+        ->assertSee('name="embed" value="1"', false);
+});
+
 test('the about and thoughts pages render', function (string $path) {
     $this->get($path)->assertOk()->assertSee('Holly Thackwray');
 })->with(['/about', '/thoughts']);

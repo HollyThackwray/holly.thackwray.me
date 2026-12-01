@@ -125,6 +125,11 @@
 
                     <p class="mt-5 text-pretty text-muted lg:text-sm lg:leading-relaxed">I don't comment on how any case will turn out, what a case or a claim is worth, Steddle's fees, or live cases beyond what's on the public record.</p>
 
+                    <div class="mt-10">
+                        <h3 class="font-serif text-lg text-navy">Postcards from Holly</h3>
+                        <x-subscribe id="contact-subscribe-email" class="mt-3" />
+                    </div>
+
                     {{-- The guestbook: a line goes to Holly by email, and only the ones she approves show here. Behind config('features.guestbook'). --}}
                     @if (config('features.guestbook'))
                     <div class="mt-10">
@@ -228,6 +233,9 @@
     <button type="button" class="menubar-item" popovertarget="menu-subscribe" data-menu>Subscribe</button>
 
     <div id="menu-subscribe" class="menu" popover>
+        <p class="menu-heading">Postcards from Holly</p>
+        <x-subscribe id="menu-subscribe-email" />
+        <hr>
         <button type="button" class="menu-row" data-copy="{{ url('/feed') }}">Copy feed link</button>
         {{-- Not a link to /feed itself: Chrome no longer styles a feed, so a browser shows raw XML there. --}}
         <a class="menu-row" href="https://feedly.com/i/subscription/feed/{{ rawurlencode(url('/feed')) }}" target="_blank">Add to Feedly</a>

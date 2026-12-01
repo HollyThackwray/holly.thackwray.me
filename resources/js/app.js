@@ -8,6 +8,7 @@ import { menubar } from './menubar';
 import { reader } from './reader';
 import { ripple } from './ripple';
 import { steward } from './steward';
+import { subscribeForms } from './subscribe';
 import { shell } from './terminal';
 import { type } from './type';
 import { windows } from './windows';
@@ -32,6 +33,7 @@ hollsy(document.querySelector('[data-hollsy]'));
 steward(document.querySelector('[data-steward]'));
 windows();
 guestbook(document.querySelector('[data-guestbook]'));
+subscribeForms();
 reader();
 
 // The greeting types itself, then its prompt appears: the desk's own terminal.

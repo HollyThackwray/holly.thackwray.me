@@ -74,6 +74,10 @@ export function menubar(element) {
 
         // Glance's demo: whatever you jot down becomes a task in the list you're looking at.
         menu.addEventListener('submit', (event) => {
+            if (!event.target.matches('.app-jot')) {
+                return;
+            }
+
             event.preventDefault();
             const input = event.target.elements.jot;
             const tile = event.target.closest('.app-tile');
