@@ -1,0 +1,54 @@
+# Every push to main runs the tests, then asks Forge to deploy it through the site's deploy hook.
+# The hook URL holds a token that lets anyone deploy, so it lives in the FORGE_DEPLOY_HOOK repository secret, never here.
+name: Deploy
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+concurrency:
+  group: deploy
+  cancel-in-progress: false
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: shivammathur/setup-php@v2
+        with:
+          php-version: '8.5'
+          tools: composer:v2
+          coverage: none
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: lts/*
+          cache: npm
+
+      - run: composer install --no-interaction --no-progress
+      - run: npm ci
+      - run: npm run build
+      - run: cp .env.example .env && php artisan key:generate
+      - run: php artisan test --compact
+
+  deploy:
+    needs: test
+    runs-on: ubuntu-latest
+    steps:
+      - name: Trigger the Forge deploy hook
+        env:
+          FORGE_DEPLOY_HOOK: ${{ secrets.FORGE_DEPLOY_HOOK }}
+          COMMIT: ${{ github.sha }}
+          AUTHOR: ${{ github.event.head_commit.author.name }}
+          MESSAGE: ${{ github.event.head_commit.message }}
+        run: |
+          test -n "$FORGE_DEPLOY_HOOK" || { echo "The FORGE_DEPLOY_HOOK repository secret isn't set."; exit 1; }
+          # -G puts the fields in the query string, where Forge reads them, after the hook's own token.
+          curl --fail-with-body -sS -G "$FORGE_DEPLOY_HOOK" \
+            --data-urlencode "forge_deploy_branch=main" \
+            --data-urlencode "forge_deploy_commit=$COMMIT" \
+            --data-urlencode "forge_deploy_author=$AUTHOR" \
+            --data-urlencode "forge_deploy_message=${MESSAGE%%$'\n'*}"
