@@ -52,8 +52,13 @@
     /* The horizontal home: no vertical bounce at the ends and no vertical scrollbar; the timeline shows where you are. */
     @media (min-width: 64rem) {
         html:has([data-scroller]) {
-            overscroll-behavior: none;
+            overscroll-behavior-x: none;
             scrollbar-width: none;
+
+            /* WebKit stops wheel scrolling altogether under a root with no vertical overscroll, so Safari keeps the bounce; only WebKit has hanging-punctuation. */
+            @supports not (hanging-punctuation: first) {
+                overscroll-behavior-y: none;
+            }
 
             &::-webkit-scrollbar {
                 display: none;
