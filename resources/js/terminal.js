@@ -140,11 +140,13 @@ export function shell(element, close = null) {
         pwd: () => print(`/Users/holly${location.pathname === '/' ? '' : location.pathname}`),
         sudo: (arg) => print(/^hollsy\b/.test(arg) ? 'hollsy is not in the sudoers file either. She is 32 pixels tall.' : 'holly is not in the sudoers file. This incident will be reported.'),
         hollsy: (arg) => {
-            const [verb = '', ...words] = arg.split(/\s+/);
-            const replies = { jump: 'hollsy: boing', dance: 'hollsy: dancing', sleep: 'hollsy: zzz', wake: 'hollsy: awake', fish: 'hollsy: casting', say: words.length ? '' : 'usage: hollsy say <words>' };
+            const [first = '', ...rest] = arg.split(/\s+/);
+            // 'go away' is two words; it reaches her as one verb.
+            const [verb, words] = first === 'go' && rest[0] === 'away' ? ['leave', rest.slice(1)] : [first, rest];
+            const replies = { leave: 'hollsy: walked off. Reload to bring her back.', jump: 'hollsy: boing', dance: 'hollsy: dancing', sleep: 'hollsy: zzz', wake: 'hollsy: awake', fish: 'hollsy: casting', say: words.length ? '' : 'usage: hollsy say <words>' };
 
             if (!(verb in replies)) {
-                return print('usage: hollsy jump | dance | sleep | wake | fish | say <words>', 'On the desk: press H to drive her, click a letter to send her, throw her for a score.');
+                return print('usage: hollsy jump | dance | sleep | wake | fish | go away | say <words>', 'On the desk: press H to drive her, click a letter to send her, throw her for a score.');
             }
 
             dispatchEvent(new CustomEvent('hollsy', { detail: { verb, text: words.join(' ') } }));
@@ -158,7 +160,8 @@ export function shell(element, close = null) {
     form.addEventListener('submit', (event) => {
         event.preventDefault();
 
-        const line = input.value.trim();
+        // An empty Enter takes the prompt's suggestion, like zsh's autosuggestions.
+        const line = input.value.trim() || input.dataset.suggest || '';
         const [name, ...rest] = line.split(/\s+/);
         input.value = '';
 

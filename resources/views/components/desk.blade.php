@@ -16,7 +16,7 @@
                                 <x-prompt />
                                 <span class="sr-only">Type a command, for example help</span>
                                 <span class="caret" aria-hidden="true"></span>
-                                <input type="text" class="shell-input" placeholder="help" autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="go">
+                                <input type="text" class="shell-input" placeholder="hollsy dance" data-suggest="hollsy dance" autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="go">
                             </label>
                         </form>
                     </div>

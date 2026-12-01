@@ -35,6 +35,7 @@ export function hollsy(element) {
     let targets = [];
 
     let mode = 'auto';
+    let gone = false;
     let state = 'swim';
     let x = 40;
     let y = 0;
@@ -527,6 +528,11 @@ export function hollsy(element) {
     }
 
     function frame(now) {
+        // Gone, she walks off on her own animation and the loop stops.
+        if (gone) {
+            return;
+        }
+
         const seconds = Math.min((now - last) / 1000, 0.05);
         last = now;
         const front = [...document.querySelectorAll('dialog.window:modal')].at(-1);
@@ -732,7 +738,13 @@ export function hollsy(element) {
         const now = performance.now();
         input = now;
 
-        if (verb === 'jump') {
+        if (gone) {
+            return;
+        }
+
+        if (verb === 'leave') {
+            goAway();
+        } else if (verb === 'jump') {
             room ? squash([{ translate: '0 0' }, { translate: '0 -14px' }, { translate: '0 0' }], 420) : hop();
         } else if (verb === 'dance') {
             figure.animate([{ rotate: '0deg' }, { rotate: '-12deg' }, { rotate: '12deg' }, { rotate: '-12deg' }, { rotate: '12deg' }, { rotate: '0deg' }], { duration: 1400 });
@@ -747,6 +759,27 @@ export function hollsy(element) {
         } else if (verb === 'say' && text) {
             say(text.slice(0, 80), 4000);
         }
+    }
+
+    /** Told to go away, she says so, walks off the nearer edge and stays gone until the page reloads. */
+    function goAway() {
+        gone = true;
+        grab = null;
+        mode = 'auto';
+        held.clear();
+        bubble.removeAttribute('data-shown');
+        dir = x < innerWidth / 2 ? -1 : 1;
+        element.dataset.dir = dir < 0 ? 'left' : 'right';
+        say(pick(LINES.leave), 1800);
+
+        setTimeout(() => {
+            bubble.removeAttribute('data-shown');
+            const distance = (dir < 0 ? x : innerWidth - x) + 48;
+            const steps = Array.from({ length: 9 }, (_, i) => ({ translate: `${(dir * distance * i) / 8}px ${i % 2 ? -3 : 0}px` }));
+            figure.animate(steps, { duration: Math.max(900, (distance / (SPEED * 2.5)) * 1000), easing: 'linear', fill: 'forwards' }).finished.then(() => {
+                element.style.display = 'none';
+            });
+        }, 1600);
     }
 
     function wake(now) {
@@ -902,7 +935,7 @@ export function hollsy(element) {
         const heading = event.target.closest('[data-perch]');
         const now = performance.now();
 
-        if (!heading || mode !== 'auto' || room || grab || !['perch', 'swim', 'fish', 'sleep'].includes(state)) {
+        if (gone || !heading || mode !== 'auto' || room || grab || !['perch', 'swim', 'fish', 'sleep'].includes(state)) {
             return;
         }
 
@@ -951,7 +984,7 @@ export function hollsy(element) {
             wake(input);
         }
 
-        if (event.metaKey || event.ctrlKey || event.altKey || event.target.closest('input, textarea, select, [contenteditable]') || room || !wide.matches) {
+        if (gone || event.metaKey || event.ctrlKey || event.altKey || event.target.closest('input, textarea, select, [contenteditable]') || room || !wide.matches) {
             return;
         }
 

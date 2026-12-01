@@ -88,7 +88,7 @@ export function windows() {
         requestAnimationFrame(() => requestAnimationFrame(() => arrived.removeAttribute('data-instant')));
 
         pages.push({ dialog: arrived, path: location.pathname, origin: originOf(location.pathname), title: document.title, pushed: false });
-    } else if (tab.hasAttribute('data-open-on-load') && !location.hash) {
+    } else if (tab.hasAttribute('data-open-on-load') && ['', '#intro'].includes(location.hash)) {
         setTimeout(() => readme.open || show(readme, tab), reduced.matches ? 0 : 900);
     }
 }

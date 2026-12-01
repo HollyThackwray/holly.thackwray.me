@@ -34,6 +34,7 @@ export const LINES = {
     folder: (name) => `I built ${name}. Stand on it with me.`,
     guest: (line, name) => `${name} signed the guestbook: '${line}'`,
     signed: "Signed! I read every one.",
+    leave: ["Fine. I'll be at the beach. Reload if you miss me.", "Rude. Bye. Reload if you change your mind.", 'Going to find a hill. Reload to call me back.'],
     dizzy: ['Seeing stars.', 'Which one of you is the real cursor?', 'Like a red-eye to Auckland.', 'I need a minute. Maybe two.'],
     detached: ['Who pulled that?!', 'Structural failure.'],
     dive: ['Cannonball!'],

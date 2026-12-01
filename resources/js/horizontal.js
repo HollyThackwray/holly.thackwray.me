@@ -103,9 +103,10 @@ export function horizontal(scroller) {
         const link = event.target.closest('a[href^="#"]');
         const panel = link && document.querySelector(link.getAttribute('href'));
 
+        // Moving along the desk leaves the address alone: a #panel in it means a link from outside, and a reload
+        // of the plain address starts at the beginning with the README open.
         if (panel && track.contains(panel)) {
             event.preventDefault();
-            history.replaceState(null, '', link.getAttribute('href'));
             go(panel, true);
         }
     });

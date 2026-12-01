@@ -393,9 +393,13 @@
             padding-left: 1ch;
         }
 
-        /* Until it's clicked, the prompt is just the blinking cursor. */
-        & .shell-input:not(:focus)::placeholder {
-            color: transparent;
+        /* The suggestion waits in grey after the cursor, as zsh shows one; Enter runs it. */
+        & .shell-input:not(:focus) {
+            padding-left: 0;
+        }
+
+        & .shell-input::placeholder {
+            color: color-mix(in srgb, var(--color-muted) 70%, transparent);
         }
     }
 
