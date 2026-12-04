@@ -36,6 +36,20 @@ Route::middleware(ProvideMarkdownResponse::class)->group(function () {
 
     Route::get('/thoughts', ListThoughtsController::class)->name('thoughts.index');
 
+    // A skill anyone can hand their AI: its markdown is the skill file itself, so the page's one-line prompt points there.
+    Route::get('/skills/year-wrapped', function (Request $request, PageMeta $meta) {
+        $skill = file_get_contents(resource_path('content/skills/year-wrapped.md'));
+
+        if (MarkdownAnswer::wanted($request)) {
+            return MarkdownAnswer::make($skill, headers: ['Vary' => 'Accept', 'X-Robots-Tag' => 'noindex']);
+        }
+
+        $meta->title('Your year with AI, wrapped')
+            ->description('A skill that has any AI turn your year together into a Wrapped: big numbers, your own words quoted back at you, a personality type and a gentle roast.');
+
+        return view('skills.year-wrapped', ['skill' => $skill]);
+    })->withoutMiddleware(ProvideMarkdownResponse::class)->name('skills.year-wrapped');
+
     // A thought answers markdown itself, from the file as written.
     Route::get('/thought/{slug}', ShowThoughtController::class)
         ->withoutMiddleware(ProvideMarkdownResponse::class)

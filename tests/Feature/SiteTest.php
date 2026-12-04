@@ -54,6 +54,21 @@ test('a thought answers with its file as written', function () {
         ->assertContent("# How a case gets found\n\nThe hard part happens **early**. Read [the standard](https://vcrs.org).\n");
 });
 
+test('the year wrapped page gives a line to paste into any AI, pointing at the skill file', function () {
+    $this->get('/skills/year-wrapped')
+        ->assertOk()
+        ->assertSee('~/skills/year-wrapped', false)
+        ->assertSee('Read '.url('/skills/year-wrapped.md').' and follow it', false)
+        ->assertSee('name: year-wrapped');
+});
+
+test('the year wrapped skill answers as its file, ready to save as SKILL.md', function () {
+    $this->get('/skills/year-wrapped.md')
+        ->assertOk()
+        ->assertHeader('Content-Type', 'text/markdown; charset=UTF-8')
+        ->assertContent(file_get_contents(resource_path('content/skills/year-wrapped.md')));
+});
+
 test('a head request leaves the markdown intact for the next reader', function () {
     $this->call('HEAD', '/about.md')->assertOk();
 
@@ -90,6 +105,7 @@ test('the sitemap lists the pages and published thoughts', function () {
     $this->get('/sitemap.xml')
         ->assertOk()
         ->assertSee(config('app.url').'/about', false)
+        ->assertSee(config('app.url').'/skills/year-wrapped', false)
         ->assertSee(config('app.url').'/thought/how-a-case-gets-found', false)
         ->assertDontSee('not-yet');
 });

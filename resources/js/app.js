@@ -1,3 +1,4 @@
+import { copy } from './copy';
 import { dock } from './dock';
 import { drag } from './drag';
 import { guestbook } from './guestbook';
@@ -35,6 +36,7 @@ windows();
 guestbook(document.querySelector('[data-guestbook]'));
 subscribeForms();
 reader();
+copy();
 
 // The greeting types itself, then its prompt appears: the desk's own terminal.
 const greeting = document.querySelector('[data-type]');

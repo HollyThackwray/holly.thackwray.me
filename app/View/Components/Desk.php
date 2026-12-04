@@ -41,6 +41,13 @@ class Desk extends Component
                 "Wire is Steddle's market stream, also in my menu bar: news on class actions, regulators, courts, funding, consumer bodies, breaches and recalls, each with a line on <em>why it matters</em> to <em>Steddle</em>.",
             ],
         ],
+        'year-wrapped' => [
+            'name' => 'Year Wrapped',
+            'about' => [
+                'A skill that has any AI turn your year with it into a Spotify Wrapped: big numbers, your own words quoted back at you, a personality type and a <em>gentle roast</em>.',
+                '<a class="link" href="/skills/year-wrapped">Make yours</a>',
+            ],
+        ],
         'gympact' => [
             'name' => 'Gympact',
             'year' => '2021',
@@ -59,7 +66,7 @@ class Desk extends Component
         ],
     ];
 
-    /** @param  'about'|'thoughts'|'thought'|null  $window */
+    /** @param  'about'|'thoughts'|'thought'|'skill'|null  $window */
     public function __construct(ContentParser $parser, public ?string $window = null)
     {
         $this->thoughts = $parser->getThoughts()->take(3);

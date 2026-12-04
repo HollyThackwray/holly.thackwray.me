@@ -19,6 +19,7 @@ class AgentFilesController extends Controller
     private const PAGES = [
         '/about' => 'About',
         '/thoughts' => 'Thoughts',
+        '/skills/year-wrapped' => 'Your year with AI, wrapped: a skill for any AI',
     ];
 
     public function sitemap(ContentParser $parser): Response

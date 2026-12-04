@@ -921,6 +921,25 @@
         }
     }
 
+    /* The Year Wrapped page's Copy and Download: a pill the size of a fingertip. */
+    .copy-button {
+        display: inline-flex;
+        align-items: center;
+        min-height: 3rem;
+        padding: 0 1.125rem;
+        border-radius: 999px;
+        box-shadow: 0 0 0 1px var(--color-rule);
+        color: var(--color-ink);
+        font-size: 0.875rem;
+        font-weight: 500;
+        cursor: pointer;
+        transition: box-shadow 150ms ease;
+
+        &:hover {
+            box-shadow: 0 0 0 1px var(--color-muted);
+        }
+    }
+
     .reader {
         position: absolute;
         inset-inline: 0;

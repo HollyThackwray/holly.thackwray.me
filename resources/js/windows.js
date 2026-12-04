@@ -2,8 +2,8 @@ import { command, commands, keys, shell } from './terminal';
 
 const reduced = matchMedia('(prefers-reduced-motion: reduce)');
 
-/** The addresses that open as a window on the desk: a thought and the list of them. */
-const PAGE = /^\/(thought\/[^/]+|thoughts)$/;
+/** The addresses that open as a window on the desk: a thought, the list of them and the Year Wrapped skill. */
+const PAGE = /^\/(thought\/[^/]+|thoughts|skills\/year-wrapped)$/;
 
 /**
  * The page windows open now, oldest first: each one's address, the element it grew out of and
