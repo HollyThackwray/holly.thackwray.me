@@ -45,7 +45,7 @@ Route::middleware(ProvideMarkdownResponse::class)->group(function () {
         }
 
         $meta->title('Your year with AI, wrapped')
-            ->description('A skill that has any AI turn your year together into a Wrapped: big numbers, your own words quoted back at you, a personality type and a gentle roast.');
+            ->description('A skill that has any AI turn your year together into a Spotify Wrapped: big numbers, your own words quoted back at you, a personality type and a gentle roast.');
 
         return view('skills.year-wrapped', ['skill' => $skill]);
     })->withoutMiddleware(ProvideMarkdownResponse::class)->name('skills.year-wrapped');

@@ -31,7 +31,7 @@
                         </div>
 
                         <div class="prose mt-8">
-                            <p>It works best in a chat that remembers you. If yours doesn't, it asks you a dozen questions first. You get one page to open and scroll through, and the receipt at the end is the card to screenshot.</p>
+                            <p>It works best in a chat that remembers you. If yours doesn't, it asks you 8 to 12 questions first. You get one page to open and scroll through, and the receipt at the end is the card to screenshot.</p>
                             <p>If your AI can't open links, paste the whole skill in instead. If you use Claude Code, Amp or another agent that takes skills, save it as <code>year-wrapped/SKILL.md</code> in its skills folder.</p>
                         </div>
 
