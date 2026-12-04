@@ -69,7 +69,11 @@
 
                     <div class="mt-8 flex flex-wrap gap-x-6 gap-y-6" data-markdown-skip>
                         @foreach ($projects as $slug => $project)
-                            <button type="button" class="group flex min-w-16 cursor-pointer flex-col items-center gap-1.5 py-1 text-xs text-muted transition-colors hover:text-ink" data-drag="detach" data-window="{{ $slug }}">
+                            @if (($project['row'] ?? null) === 'below')
+                                <span class="basis-full" aria-hidden="true"></span>
+                            @endif
+                            {{-- The empty break above takes a row gap of its own, so a folder below it moves back up by one. --}}
+                            <button type="button" @class(['group flex min-w-16 cursor-pointer flex-col items-center gap-1.5 py-1 text-xs text-muted transition-colors hover:text-ink', '-mt-6' => ($project['row'] ?? null) === 'below']) data-drag="detach" data-window="{{ $slug }}">
                                 <x-folder />
                                 {{ $project['name'] }}
                             </button>

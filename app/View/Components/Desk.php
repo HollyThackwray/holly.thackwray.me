@@ -20,7 +20,7 @@ class Desk extends Component
     /** The approved guestbook lines, newest first. @var list<array{name: string, line: string}> */
     public array $guestbook = [];
 
-    /** @var array<string, array{name: string, year?: string, about: list<string>}> */
+    /** A project with 'row' => 'below' starts a row of its own under the others. @var array<string, array{name: string, year?: string, row?: 'below', about: list<string>}> */
     public array $projects = [
         'glance' => [
             'name' => 'Glance',
@@ -41,13 +41,6 @@ class Desk extends Component
                 "Wire is Steddle's market stream, also in my menu bar: news on class actions, regulators, courts, funding, consumer bodies, breaches and recalls, each with a line on <em>why it matters</em> to <em>Steddle</em>.",
             ],
         ],
-        'year-wrapped' => [
-            'name' => 'Year Wrapped',
-            'about' => [
-                'A skill that has any AI turn your year with it into a Spotify Wrapped: big numbers, your own words quoted back at you, a personality type and a <em>gentle roast</em>.',
-                '<a class="link" href="/skills/year-wrapped">Make yours</a>',
-            ],
-        ],
         'gympact' => [
             'name' => 'Gympact',
             'year' => '2021',
@@ -62,6 +55,14 @@ class Desk extends Component
             'about' => [
                 'A lockdown game: run from the viruses, power up with face masks and hand sanitiser, and collect toilet paper as currency.',
                 "It reached the top 20 of its App Store category within weeks, then dropped off as fast. What stuck: <em>shipping something real</em> matters, and people don't stay on something they don't enjoy using.",
+            ],
+        ],
+        'year-wrapped' => [
+            'name' => 'Year Wrapped',
+            'row' => 'below',
+            'about' => [
+                'A skill that has any AI turn your year with it into a Spotify Wrapped: big numbers, your own words quoted back at you, a personality type and a <em>gentle roast</em>.',
+                '<a class="link" href="/skills/year-wrapped">Make yours</a>',
             ],
         ],
     ];
