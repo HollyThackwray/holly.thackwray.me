@@ -69,6 +69,17 @@ test('the year wrapped skill answers as its file, ready to save as SKILL.md', fu
         ->assertContent(file_get_contents(resource_path('content/skills/year-wrapped.md')));
 });
 
+test('the Low Moon page the App Store links to holds its privacy policy and support address', function () {
+    $this->get('/low-moon')
+        ->assertOk()
+        ->assertSee("Low Moon doesn't collect any data.", false)
+        ->assertSee('mailto:holly@thackwray.me', false);
+
+    expect($this->get('/low-moon.md')->assertOk()->getContent())
+        ->toContain("Low Moon doesn't collect any data.")
+        ->not->toContain('About me');
+});
+
 test('a head request leaves the markdown intact for the next reader', function () {
     $this->call('HEAD', '/about.md')->assertOk();
 
@@ -106,6 +117,7 @@ test('the sitemap lists the pages and published thoughts', function () {
         ->assertOk()
         ->assertSee(config('app.url').'/about', false)
         ->assertSee(config('app.url').'/skills/year-wrapped', false)
+        ->assertSee(config('app.url').'/low-moon', false)
         ->assertSee(config('app.url').'/thought/how-a-case-gets-found', false)
         ->assertDontSee('not-yet');
 });

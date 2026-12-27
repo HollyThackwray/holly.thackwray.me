@@ -20,6 +20,7 @@ class AgentFilesController extends Controller
         '/about' => 'About',
         '/thoughts' => 'Thoughts',
         '/skills/year-wrapped' => 'Your year with AI, wrapped: a skill for any AI',
+        '/low-moon' => 'Low Moon: privacy and support',
     ];
 
     public function sitemap(ContentParser $parser): Response
