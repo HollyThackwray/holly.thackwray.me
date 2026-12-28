@@ -67,7 +67,7 @@ class Desk extends Component
         ],
     ];
 
-    /** @param  'about'|'thoughts'|'thought'|'skill'|'low-moon'|null  $window */
+    /** @param  'about'|'thoughts'|'thought'|'skill'|'low-moon'|'loose-limbs'|null  $window */
     public function __construct(ContentParser $parser, public ?string $window = null)
     {
         $this->thoughts = $parser->getThoughts()->take(3);

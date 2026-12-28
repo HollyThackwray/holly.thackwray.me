@@ -57,6 +57,13 @@ Route::middleware(ProvideMarkdownResponse::class)->group(function () {
         return view('low-moon');
     })->name('low-moon');
 
+    Route::get('/loose-limbs', function (PageMeta $meta) {
+        $meta->title('Loose Limbs: privacy and support')
+            ->description("Privacy and support for Loose Limbs, an iPhone game about drawing a path. It doesn't collect any data.");
+
+        return view('loose-limbs');
+    })->name('loose-limbs');
+
     // A thought answers markdown itself, from the file as written.
     Route::get('/thought/{slug}', ShowThoughtController::class)
         ->withoutMiddleware(ProvideMarkdownResponse::class)

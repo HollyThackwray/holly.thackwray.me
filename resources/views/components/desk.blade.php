@@ -187,7 +187,7 @@
     data-page-title="About | {{ config('seo.name') }}"
     :data-grown="$window === 'about'"
     :data-page-window="$window === 'about'"
-    :data-markdown-skip="in_array($window, ['thought', 'thoughts', 'low-moon'], true)"
+    :data-markdown-skip="in_array($window, ['thought', 'thoughts', 'low-moon', 'loose-limbs'], true)"
 >
     <div class="min-h-0 flex-1 overflow-y-auto overscroll-contain" data-progress>
         <div class="px-6 pt-5 pb-7 group-data-grown:pt-8 group-data-grown:pb-14 sm:group-data-grown:px-12" data-terminal>
